@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "test-threads-001",
+    "date": "2026-12-03",
+    "time": "06:40",
+    "platform": "threads",
+    "type": "text",
+    "text": "Testing a new posting setup. Please ignore, this will be deleted shortly."
+  }
+]
