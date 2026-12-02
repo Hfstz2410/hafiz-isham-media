@@ -1,0 +1,25 @@
+[
+  {
+    "id": "2026-12-03-threads-1227",
+    "date": "2026-12-03",
+    "time": "12:27",
+    "platform": "threads",
+    "type": "text",
+    "text": "Fun fact: Example text post under 500 characters. Source: Example outlet. Which one surprised you?"
+  },
+  {
+    "id": "2026-12-03-ig-0753",
+    "date": "2026-12-03",
+    "time": "07:53",
+    "platform": "instagram",
+    "type": "carousel",
+    "text": "Caption here (max 2200 chars). #leadership",
+    "slides": {
+      "handle": "@hafiz.isham",
+      "slides": [
+        {"bg": "dark", "head": "A <g>gold</g> headline", "body": "Short body text."},
+        {"bg": "light", "head": "Second slide", "body": "More text.", "src": "Source: example"}
+      ]
+    }
+  }
+]

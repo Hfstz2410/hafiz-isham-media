@@ -1,0 +1,34 @@
+name: insights
+on:
+  schedule:
+    - cron: "10 13 * * *"   # 21:10 MYT, before the 21:47 CMO daily study
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull numbers
+        working-directory: autopost
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python insights.py
+      - name: Save CSV
+        run: |
+          git config user.name "autopost-bot"
+          git config user.email "autopost-bot@users.noreply.github.com"
+          git add autopost/stats/insights.csv
+          git diff --cached --quiet || (git commit -m "insights: daily numbers" && git pull --rebase && git push)

@@ -1,0 +1,66 @@
+name: autopost
+on:
+  schedule:
+    # MYT 07:53, 12:27, 17:27, 21:27 = UTC 23:53, 04:27, 09:27, 13:27. Plus a 23:57 MYT catch-up.
+    - cron: "53 23 * * *"
+    - cron: "27 4 * * *"
+    - cron: "27 9 * * *"
+    - cron: "27 13 * * *"
+    - cron: "57 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = print only, post nothing"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Any slides to draw?
+        id: plan
+        working-directory: autopost
+        run: python render.py plan
+      - name: Install renderer (only when needed)
+        if: steps.plan.outputs.n != '0'
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          cd /tmp && npm pack -q @fontsource/archivo @fontsource/inter && mkdir -p fonts && for f in fontsource-*.tgz; do mkdir -p fonts/${f%.tgz} && tar xzf $f -C fonts/${f%.tgz}; done
+      - name: Draw slides and publish them
+        if: steps.plan.outputs.n != '0' && github.event.inputs.dry_run != '1'
+        working-directory: autopost
+        run: python render.py run
+      - name: Commit slides
+        if: steps.plan.outputs.n != '0' && github.event.inputs.dry_run != '1'
+        run: |
+          git config user.name "autopost-bot"
+          git config user.email "autopost-bot@users.noreply.github.com"
+          git add autopost/media
+          git diff --cached --quiet || (git commit -m "autopost: draw slides" && git pull --rebase && git push)
+      - name: Post due items
+        working-directory: autopost
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python post.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "autopost-bot"
+          git config user.email "autopost-bot@users.noreply.github.com"
+          git add autopost/state.json
+          git diff --cached --quiet || (git commit -m "autopost: update state" && git pull --rebase && git push)

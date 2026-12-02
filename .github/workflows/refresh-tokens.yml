@@ -1,0 +1,27 @@
+name: refresh-tokens
+# Meta tokens last 60 days. Refresh on the 1st and 15th so they never expire.
+# Needs secret GH_PAT = fine-grained token on THIS repo with "Secrets: read and write".
+on:
+  schedule:
+    - cron: "0 3 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh and store new tokens
+        working-directory: autopost
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          python tokens.py refresh "$RUNNER_TEMP/tok"
+          if [ -f "$RUNNER_TEMP/tok/threads.txt" ]; then gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/tok/threads.txt"; fi
+          if [ -f "$RUNNER_TEMP/tok/ig.txt" ]; then gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/tok/ig.txt"; fi
