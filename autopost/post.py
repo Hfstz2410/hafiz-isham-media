@@ -95,8 +95,19 @@ def post_instagram(p):
                      {"media_type": "CAROUSEL", "children": ",".join(kids),
                       "caption": caption, "access_token": tok})["id"]
     ig_wait(c, tok)
-    return api.http("POST", f"{api.IG_API}/{uid}/media_publish",
-                    {"creation_id": c, "access_token": tok})["id"]
+    try:
+        return api.http("POST", f"{api.IG_API}/{uid}/media_publish",
+                        {"creation_id": c, "access_token": tok})["id"]
+    except api.ApiError:
+        # Meta sometimes returns an error although the post went live. Never retry a live post.
+        time.sleep(SLEEP * 10)
+        try:
+            s = api.http("GET", f"{api.IG_API}/{c}", {"fields": "status_code", "access_token": tok})
+        except api.ApiError:
+            s = {}
+        if s.get("status_code") == "PUBLISHED":
+            return f"published-container-{c}"
+        raise
 
 
 def url_ok(url):

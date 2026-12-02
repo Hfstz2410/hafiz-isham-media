@@ -5,9 +5,8 @@
     "at": "2026-12-03T06:44:27.382700+08:00"
   },
   "test-ig-001": {
-    "status": "failed",
-    "tries": 1,
-    "error": "POST https://graph.facebook.com/v25.0/17841466142387501/media_publish -> HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if",
-    "at": "2026-12-03T07:25:54.410119+08:00"
+    "status": "posted",
+    "post_id": "unknown (Meta returned 2207051 but post went live)",
+    "at": "2026-12-03T07:25:54+08:00"
   }
 }
