@@ -11,6 +11,8 @@ OUT = Path(os.environ.get("OUT_FILE", Path(__file__).parent / "stats" / "insight
 COLS = ["platform", "id", "timestamp", "permalink", "text", "views", "likes", "replies",
         "reposts", "quotes", "reach", "saved", "comments"]
 
+WARNED = set()
+
 
 def metrics(base, mid, tok, names):
     out = {}
@@ -18,8 +20,10 @@ def metrics(base, mid, tok, names):
         r = api.http("GET", f"{base}/{mid}/insights", {"metric": names, "access_token": tok})
         for m in r.get("data", []):
             out[m["name"]] = (m.get("values") or [{}])[0].get("value", m.get("total_value", {}).get("value", ""))
-    except api.ApiError:
-        pass
+    except api.ApiError as e:
+        if base not in WARNED:
+            WARNED.add(base)
+            print(f"insights not available ({base}): {str(e)[:300]}")
     return out
 
 
