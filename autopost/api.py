@@ -6,7 +6,8 @@ import urllib.parse
 import urllib.request
 
 THREADS_API = "https://graph.threads.net/v1.0"
-IG_API = "https://graph.instagram.com/v25.0"
+# Instagram via Meta "Unified login" (Facebook Login for Business, system-user token).
+IG_API = "https://graph.facebook.com/v25.0"
 
 
 class ApiError(Exception):
@@ -38,3 +39,8 @@ def need(name):
     if not v:
         raise SystemExit(f"Missing env var {name}")
     return v
+
+
+def ig_user(tok):
+    """Instagram professional account ID. Set as secret IG_USER_ID (authorize.py unified prints it)."""
+    return need("IG_USER_ID")

@@ -43,7 +43,7 @@ def ig_rows():
     if not tok:
         return []
     rows = []
-    r = api.http("GET", f"{api.IG_API}/me/media",
+    r = api.http("GET", f"{api.IG_API}/{api.ig_user(tok)}/media",
                  {"fields": "id,caption,timestamp,like_count,comments_count,permalink",
                   "limit": 30, "access_token": tok})
     for t in r.get("data", []):

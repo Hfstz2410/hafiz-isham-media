@@ -79,8 +79,7 @@ def ig_wait(container, tok):
 
 def post_instagram(p):
     tok = api.need("IG_TOKEN")
-    me = api.http("GET", f"{api.IG_API}/me", {"fields": "user_id", "access_token": tok})
-    uid = me.get("user_id") or me.get("id")
+    uid = api.ig_user(tok)
     caption = p.get("text", "")
     if p["type"] == "image":
         c = api.http("POST", f"{api.IG_API}/{uid}/media",

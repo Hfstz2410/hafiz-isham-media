@@ -4,7 +4,7 @@
   python tokens.py check                 -> test THREADS_TOKEN and IG_TOKEN
   python tokens.py exchange              -> short-lived -> 60-day token (local, one time)
        needs: THREADS_SHORT_TOKEN + THREADS_APP_SECRET   and/or   IG_SHORT_TOKEN + IG_APP_SECRET
-  python tokens.py refresh OUT_DIR       -> refresh both 60-day tokens, write threads.txt / ig.txt in OUT_DIR
+  python tokens.py refresh OUT_DIR       -> refresh the 60-day Threads token, write threads.txt in OUT_DIR (IG token never expires)
 """
 import os
 import sys
@@ -28,8 +28,9 @@ def check():
     t = os.environ.get("IG_TOKEN", "").strip()
     if t:
         try:
-            r = api.http("GET", f"{api.IG_API}/me", {"fields": "user_id,username", "access_token": t})
-            print("Instagram OK:", r.get("username"), r.get("user_id") or r.get("id"))
+            uid = api.ig_user(t)
+            r = api.http("GET", f"{api.IG_API}/{uid}", {"fields": "id,username", "access_token": t})
+            print("Instagram OK:", r.get("username"), r.get("id"))
         except api.ApiError as e:
             ok = False
             print("Instagram FAIL:", e)
@@ -66,16 +67,7 @@ def refresh(out_dir):
         except api.ApiError as e:
             rc = 1
             print("Threads refresh FAIL:", e)
-    t = os.environ.get("IG_TOKEN", "").strip()
-    if t:
-        try:
-            r = api.http("GET", "https://graph.instagram.com/refresh_access_token",
-                         {"grant_type": "ig_refresh_token", "access_token": t})
-            (out / "ig.txt").write_text(r["access_token"])
-            print("Instagram token refreshed, expires_in", r.get("expires_in"))
-        except api.ApiError as e:
-            rc = 1
-            print("Instagram refresh FAIL:", e)
+    # Instagram uses a Unified-login system-user token that does not expire: nothing to refresh.
     return rc
 
 
