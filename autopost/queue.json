@@ -6,5 +6,42 @@
   "platform": "threads",
   "type": "text",
   "text": "Quick one for bosses: what's the first thing you check when you open for the day?\nYour answer says what you really watch.\nWhat's yours?"
+ },
+ {
+  "id": "2026-12-03-ig-test-ch4",
+  "date": "2026-12-03",
+  "time": "08:24",
+  "platform": "instagram",
+  "type": "carousel",
+  "text": "Bad news? Your first words matter. Try this 👇\n\nIn Vol. 1, Amir opens the chiller on a Friday: no milk. The order sheet says “2” instead of “20”. He shouts in front of customers. Hana had known for two days and was too scared to tell him.\n\nWhen people are afraid of you, you don't get fewer mistakes. You get hidden mistakes.\n\nTry this week:\n1. When someone brings bad news, your first words: “Thanks for telling me.” Fix the problem after.\n2. Start an Oops Rule: tell me quickly and there's no scolding. Only hiding it gets you in trouble.\n\nSimon Sinek calls this the Circle of Safety (Leaders Eat Last, 2014). My words, not his.\n\nSave this for your next bad news day. What do you say first? 👇\n\nFrom Chapter 4 of my ebook The Foundation to Be a Leader. Amir and the cafe are fictional.\n#leadershiptips #smallbusinessmalaysia #teamleader #supervisor",
+  "slides": {
+   "handle": "@hafiz.isham",
+   "slides": [
+    {
+     "bg": "dark",
+     "head": "Bad news? <g>Your first words</g> matter.",
+     "body": "Vol. 1 · Chapter 4"
+    },
+    {
+     "bg": "light",
+     "head": "Hana knew for <g>two days</g>.",
+     "body": "The milk order said “2” instead of “20”. She was scared to tell Amir. He shouted in front of customers."
+    },
+    {
+     "bg": "dark",
+     "head": "When people are afraid of you, you don’t get fewer mistakes. You get <g>hidden</g> mistakes."
+    },
+    {
+     "bg": "light",
+     "head": "<s>TRY THIS WEEK</s>Say: “Thanks for telling me.”",
+     "body": "Fix the problem after. Start an Oops Rule: tell me quickly, no scolding."
+    },
+    {
+     "bg": "dark",
+     "head": "Save this for your next <g>bad news</g> day.",
+     "body": "Send it to a friend who leads a team."
+    }
+   ]
+  }
  }
 ]
