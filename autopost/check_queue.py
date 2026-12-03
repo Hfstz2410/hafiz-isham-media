@@ -71,6 +71,8 @@ def main():
         st = state.get(pid, {}).get("status")
         if st:
             note = st + (f" (try {state[pid].get('tries')}/3: {state[pid].get('error', '')[:80]})" if st == "failed" else "")
+            if state[pid].get("no_retry"):
+                note += " NO RETRY: check IG by hand, re-queue with a new id only if not live"
         elif due and now - due > timedelta(hours=12):
             note = "TOO LATE, will be marked missed"
         elif due and due <= now:

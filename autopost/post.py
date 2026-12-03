@@ -24,6 +24,11 @@ MAX_AGE_H = 12   # older than this and still unposted -> marked "missed", never 
 MAX_TRIES = 3
 DRY = os.environ.get("DRY_RUN") == "1"
 SLEEP = 0 if os.environ.get("NO_SLEEP") == "1" else 1
+SPAM_CODE = "2207051"   # Meta anti-spam subcode at media_publish
+
+
+class NoRetry(api.ApiError):
+    """Failure that must not be retried automatically (post may be live)."""
 
 
 def load(path, default):
@@ -98,17 +103,37 @@ def post_instagram(p):
     try:
         return api.http("POST", f"{api.IG_API}/{uid}/media_publish",
                         {"creation_id": c, "access_token": tok})["id"]
-    except api.ApiError:
-        # Meta sometimes returns an error although the post went live. Never retry a live post.
-        time.sleep(SLEEP * 10)
-        try:
-            s = api.http("GET", f"{api.IG_API}/{c}", {"fields": "status_code", "access_token": tok})
-        except api.ApiError:
-            s = {}
-        if s.get("status_code") == "PUBLISHED":
-            return f"published-container-{c}"
-        raise
+    except api.ApiError as e:
+        if SPAM_CODE not in str(e):
+            raise
+        # 2207051 = Meta's anti-spam check. Seen twice (test-ig-001, 2026-12-03-ig-test-ch4): the post
+        # still went live. Treat the container as consumed: its publish was attempted and may have
+        # succeeded, so it is never published again and the item is never retried automatically.
+        time.sleep(SLEEP * 30)
+        live = ig_find_live(uid, tok, caption)
+        if live:
+            print(f"{SPAM_CODE} but post is live -> {live}")
+            return live
+        raise NoRetry(f"{SPAM_CODE}, check IG manually (container {c}): {str(e)[:200]}")
 
+
+def ig_find_live(uid, tok, caption, minutes=10):
+    """Media id of a post made in the last `minutes` whose caption starts like ours, else None."""
+    try:
+        r = api.http("GET", f"{api.IG_API}/{uid}/media",
+                     {"fields": "id,caption,timestamp,permalink", "limit": 10, "access_token": tok})
+    except api.ApiError:
+        return None
+    want = caption.strip()[:40]
+    now = datetime.now(timezone.utc)
+    for m in r.get("data", []):
+        try:
+            ts = datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            continue
+        if now - ts <= timedelta(minutes=minutes) and (m.get("caption") or "").strip()[:40] == want:
+            return m["id"]
+    return None
 
 def url_ok(url):
     """True when the public URL answers 200 (Instagram can only fetch public https images)."""
@@ -156,7 +181,8 @@ def main():
     for p in sorted(queue, key=due_time):
         pid = p["id"]
         st = state.get(pid, {})
-        if st.get("status") in ("posted", "missed") or (st.get("status") == "failed" and st.get("tries", 0) >= MAX_TRIES):
+        if st.get("status") in ("posted", "missed") or (st.get("status") == "failed" and (st.get("no_retry") or SPAM_CODE in st.get("error", "")
+                                             or st.get("tries", 0) >= MAX_TRIES)):
             continue
         due = due_time(p)
         if due > now:
@@ -175,6 +201,12 @@ def main():
             post_id = post_threads(p) if p["platform"] == "threads" else post_instagram(p)
             state[pid] = {"status": "posted", "post_id": post_id, "at": now.isoformat()}
             print(f"POSTED {pid} -> {post_id}")
+        except NoRetry as e:
+            failed_any = True
+            state[pid] = {"status": "failed", "tries": st.get("tries", 0) + 1, "no_retry": True,
+                          "error": str(e)[:300], "at": now.isoformat()}
+            print(f"FAILED {pid} (no retry): {e}")
+            print(f"::warning::{pid}: {SPAM_CODE}, check IG manually. Not retried to avoid a double post.")
         except (api.ApiError, ValueError, KeyError) as e:
             failed_any = True
             tries = st.get("tries", 0) + 1
