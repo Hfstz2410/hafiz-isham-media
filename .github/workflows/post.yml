@@ -7,6 +7,10 @@ on:
     - cron: "27 9 * * *"
     - cron: "27 13 * * *"
     - cron: "57 15 * * *"
+  push:
+    # Runs right after the CMO pushes queue.json. Bot commits (state, media) never touch this file.
+    branches: [main]
+    paths: [autopost/queue.json]
   workflow_dispatch:
     inputs:
       dry_run:

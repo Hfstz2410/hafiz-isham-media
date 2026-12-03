@@ -29,8 +29,8 @@ You are the CMO of Hafiz Isham Studio. Today you fill the autopost queue. You do
    If the push is rejected, pull --rebase and push again.
 7. Report to Hafiz in 3 lines: the 4 hooks, and anything you could not do.
 
-If it is already past 07:50 when you start: still queue all 4, but set the IG time to now + 10 minutes
-and tell Hafiz the IG post will go out at the next autopost run (12:27) unless he runs the workflow by hand.
+If it is already past 07:50 when you start: still queue all 4, set the IG time to now.
+Your push starts the autopost workflow by itself, so the IG post goes out within a few minutes.
 ```
 
 ---
@@ -69,7 +69,7 @@ The script reads `queue.json` and writes results to `state.json`. It never edits
 
 | You want to | Do this in queue.json | Works until |
 |---|---|---|
-| Fix text / slides | edit that item's `text` or `slides` | its time passes (IG: before 07:53, slides are drawn then) |
+| Fix text / slides | edit that item's `text` or `slides` | its time passes (slides are drawn at the first run after the push) |
 | Move time | change `date` / `time` | the old time passes |
 | Cancel a post | delete the item | its time passes |
 | Add an extra post | append a new item with a NEW `id` | any time |
@@ -82,7 +82,9 @@ Rules:
 - Failed items retry by themselves up to 3 times at the next runs (07:53, 12:27, 17:27, 21:27, 23:57).
 - Instagram error subcode 2207051 = Meta spam check. Check Instagram first: the post may be live already.
 - Always run `python3 autopost/check_queue.py` before pushing. It lists each item: ok / waiting / due / posted / failed.
-- Run times: GitHub may start 5-20 minutes late. That is normal.
+- Every push that changes queue.json starts the autopost workflow at once: items already due post within ~2 minutes,
+  later items post at their scheduled run. You never need to press Run workflow.
+- Run times: scheduled runs may start 5-20 minutes late. That is normal.
 
 ### Item formats
 
