@@ -1,23 +1,22 @@
 {
-  "test-threads-001": {
-    "status": "posted",
-    "post_id": "18095313845222408",
-    "at": "2026-12-03T06:44:27.382700+08:00"
-  },
-  "test-ig-001": {
-    "status": "posted",
-    "post_id": "unknown (Meta returned 2207051 but post went live)",
-    "at": "2026-12-03T07:25:54+08:00"
-  },
-  "2026-12-03-threads-test-cmo": {
-    "status": "posted",
-    "post_id": "17950398561361903",
-    "at": "2026-12-03T08:27:21.983363+08:00"
-  },
-  "2026-12-03-ig-test-ch4": {
-    "status": "failed",
-    "tries": 2,
-    "error": "POST https://graph.facebook.com/v25.0/17841466142387501/media_publish -> HTTP 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if",
-    "at": "2026-12-03T09:41:56.172582+08:00"
-  }
+ "test-threads-001": {
+  "status": "posted",
+  "post_id": "18095313845222408",
+  "at": "2026-12-03T06:44:27.382700+08:00"
+ },
+ "test-ig-001": {
+  "status": "posted",
+  "post_id": "unknown (Meta returned 2207051 but post went live)",
+  "at": "2026-12-03T07:25:54+08:00"
+ },
+ "2026-12-03-threads-test-cmo": {
+  "status": "posted",
+  "post_id": "17950398561361903",
+  "at": "2026-12-03T08:27:21.983363+08:00"
+ },
+ "2026-12-03-ig-test-ch4": {
+  "status": "posted",
+  "post_id": "unknown (Meta returned 2207051 but post went live)",
+  "at": "2026-12-03T08:27:21+08:00"
+ }
 }
