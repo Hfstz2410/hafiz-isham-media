@@ -1,0 +1,10 @@
+{"handle":"@hafiz.isham","slides":[
+{"bg":"dark","kicker":"A cafe story · Chapter 4","head":"Hana knew for <em>two days.</em> She said nothing.","body":"Why good staff hide mistakes, and what to say instead.","swipe":true},
+{"bg":"light","kicker":"Friday, 11:40 a.m.","head":"Lunch rush. Amir opens the chiller. <em>No fresh milk.</em>","card":{"type":"sheet","item":"Fresh milk","qty":"2","note":"should be 20"}},
+{"bg":"light","kicker":"In front of the customers","head":"He holds up the sheet.","card":{"type":"bubble","who":"Amir","text":"\"Hana, what is this? Do you know how much we're going to lose today?\""}},
+{"bg":"light","kicker":"The part that hurts","head":"She saw it <em>on Wednesday.</em>","card":{"type":"bubble","who":"Hana, very softly","text":"\"Sorry, boss. I noticed on Wednesday. I was scared to tell you.\""},"body":"One phone call would have fixed it."},
+{"bg":"dark","kicker":"At closing · Kak Ros","head":"\"People here are not scared of work, Amir. <em>They're scared of you.</em>\""},
+{"bg":"light","kicker":"The lesson","head":"Fear doesn't stop mistakes. It <em>hides</em> them.","card":{"type":"note","label":"Simon Sinek's idea","text":"A \"circle of safety\": people tell the truth early when they feel safe with their leader."},"src":"Idea: Simon Sinek, Leaders Eat Last (2014), paraphrased."},
+{"bg":"light","kicker":"Next time someone brings bad news","head":"Your first words <em>decide</em> the next mistake.","card":{"type":"script","no":"\"Why didn't you tell me?!\"","yes":"\"Thanks for telling me. Let's fix it.\""}},
+{"bg":"dark","kicker":"Want the full story?","head":"Start with <em>Chapter 1</em>, free.","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."},"fine":"Amir and the cafe are fictional."}
+]}
