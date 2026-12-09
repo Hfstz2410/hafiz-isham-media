@@ -1,0 +1,11 @@
+{
+  "name": "hafiz-isham-video",
+  "private": true,
+  "description": "Amir's First Year episode renderer (GSAP + SVG, frame-driven, captured with Playwright)",
+  "dependencies": {
+    "gsap": "3.12.5",
+    "@fontsource/archivo": "5.1.0",
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/gelasio": "5.1.0"
+  }
+}

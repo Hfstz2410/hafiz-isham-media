@@ -1,0 +1,95 @@
+name: render-episode
+# Renders an Amir episode (GSAP + SVG stage captured frame by frame with headless Chromium, voices by Kokoro, sound made in code).
+# Run from the Actions tab: choose the branch (e.g. ep01-premium-v2), episode and mode. Output = downloadable artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder under video/episodes"
+        default: "ep01"
+      mode:
+        description: "stills | preview | full"
+        default: "preview"
+      scenes:
+        description: "preview: scene ids to render (comma list)"
+        default: "hook,recap"
+      stills:
+        description: "stills: scene@seconds list"
+        default: "hook@0.8,recap@6.5,handover@5.5,quote@10.5,outro@2.3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.episode }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: video
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Node packages (GSAP, fonts)
+        run: npm ci
+      - name: Python packages
+        run: |
+          pip install -q kokoro-onnx==0.6.1 soundfile numpy playwright
+          python -m playwright install --with-deps chromium
+      - name: Voice model cache
+        id: kcache
+        uses: actions/cache@v4
+        with:
+          path: video/models
+          key: kokoro-v1.0
+      - name: Download voice model
+        if: steps.kcache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p models
+          curl -fsSL -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -fsSL -o models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Voice track + cues
+        run: python engine/tts.py episodes/${{ inputs.episode }} 2>&1 | tee build-tts.log
+      - name: Render
+        run: |
+          set -o pipefail
+          EP=${{ inputs.episode }}
+          STAMP=$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}
+          mkdir -p out
+          case "${{ inputs.mode }}" in
+            stills)  python engine/render.py episodes/$EP --stills "${{ inputs.stills }}" --out out/$EP-stills-$STAMP ;;
+            preview) python engine/render.py episodes/$EP --scenes "${{ inputs.scenes }}" --out out/$EP-preview-$STAMP.mp4 ;;
+            full)    python engine/render.py episodes/$EP --out out/$EP-full-$STAMP.mp4 ;;
+            *) echo "unknown mode"; exit 1 ;;
+          esac 2>&1 | tee build-render.log
+          cp build/$EP/cues.json out/ 2>/dev/null || true
+      - name: Verify output
+        run: |
+          ls -la out
+          for f in out/*.mp4; do
+            [ -e "$f" ] || continue
+            ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_name,width,height,r_frame_rate -of compact "$f" | tee -a out/verify.txt
+            ffmpeg -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2 | tee -a out/verify.txt
+          done
+          test -n "$(ls out)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.episode }}-${{ inputs.mode }}
+          path: |
+            video/out
+            video/build-*.log
+          retention-days: 14

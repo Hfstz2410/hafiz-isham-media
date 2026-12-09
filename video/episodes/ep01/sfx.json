@@ -1,0 +1,13 @@
+[
+  {"scene": "hook", "room": "cafe", "gain": -32},
+  {"scene": "hook", "at": "start+0.35", "fx": "printer", "gain": -22},
+  {"scene": "hook", "at": "p1.start+0.5", "fx": "printer", "gain": -22},
+  {"scene": "hook", "at": "p1.start+1.1", "fx": "printer", "gain": -24},
+  {"scene": "hook", "at": "p2.end-0.35", "fx": "thump", "gain": -14},
+  {"scene": "hook", "at": "end-0.45", "fx": "whoosh", "gain": -16},
+  {"scene": "recap", "room": "memory", "gain": -34},
+  {"scene": "recap", "at": "start", "fx": "flash", "gain": -18},
+  {"scene": "recap", "at": "start+0.25", "fx": "steps", "gain": -20},
+  {"scene": "quote", "room": "none"},
+  {"scene": "outro", "at": "start+0.5", "fx": "pop", "gain": -16}
+]

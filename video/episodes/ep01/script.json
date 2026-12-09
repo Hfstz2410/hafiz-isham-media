@@ -1,0 +1,89 @@
+{
+  "episode": 1,
+  "title": "Hands Itching",
+  "source": "claude/tiktok/2026-11-30-ep01-04-scripts.md (CMO-audited, book-checked). Display text = exact approved wording. 'say' = what the voice engine reads (only pronunciation fixes, never new words).",
+  "voices": {
+    "narrator": { "voice": "am_michael", "speed": 0.96 },
+    "mr_lim": { "voice": "am_onyx", "speed": 0.88 },
+    "amir": { "voice": "am_liam", "speed": 0.98 },
+    "hana": { "voice": "af_sky", "speed": 0.95 },
+    "daniel": { "voice": "am_puck", "speed": 1.05 },
+    "kak_ros": { "voice": "af_bella", "speed": 0.9 }
+  },
+  "scenes": [
+    { "id": "hook", "highlight": "itching", "phrases": [
+      { "spk": "narrator", "text": "Long queue again.", "pause": 0.25, "dir": "intimate, urgent, restrained" },
+      { "spk": "narrator", "text": "Amir's hands are itching.", "pause": 0.45, "dir": "stress 'itching'" },
+      { "spk": "narrator", "text": "Itching to grab the machine.", "speed": 1.04, "pause": 0.35, "dir": "impulse on 'grab the machine', no shout" }
+    ]},
+    { "id": "recap", "highlight": "leader", "phrases": [
+      { "spk": "narrator", "text": "Yesterday, Mr. Lim told him:", "say": "Yesterday, Mister Lim told him.", "pause": 0.35, "dir": "slower, a memory" },
+      { "spk": "mr_lim", "text": "I already have a barista.", "pause": 0.3, "dir": "grounded, firm, not theatrical" },
+      { "spk": "mr_lim", "text": "I promoted you because I need a leader.", "pause": 0.5, "dir": "stress 'leader', let it land" }
+    ]},
+    { "id": "storeroom", "highlight": "everything", "phrases": [
+      { "spk": "narrator", "text": "So that night, Amir sat in the storeroom with a notebook", "pause": 0.15, "dir": "reflective" },
+      { "spk": "narrator", "text": "and wrote down everything he did during the rush.", "pause": 0.4 }
+    ]},
+    { "id": "realisation", "highlight": "let her", "phrases": [
+      { "spk": "narrator", "text": "Almost all of it was work Hana could have done.", "pause": 0.4, "dir": "warm realisation, stress 'Hana'" },
+      { "spk": "narrator", "text": "If he'd let her.", "speed": 0.9, "pause": 0.5, "dir": "quiet, let it land" }
+    ]},
+    { "id": "two_sides", "highlight": "step back", "phrases": [
+      { "spk": "narrator", "text": "So, Tuesday.", "pause": 0.3 },
+      { "spk": "narrator", "text": "Grab the machine, and the queue moves fast.", "speed": 1.04, "pause": 0.4, "dir": "urgency" },
+      { "spk": "narrator", "text": "Step back, and it might all fall apart.", "speed": 0.94, "pause": 0.35, "dir": "hesitation" }
+    ]},
+    { "id": "question", "highlight": "comment", "phrases": [
+      { "spk": "narrator", "text": "What would you do?", "pause": 0.4, "dir": "direct, natural" },
+      { "spk": "narrator", "text": "Comment: grab, or step back.", "say": "Comment. Grab, or step back.", "pause": 0.75, "dir": "thinking space after" }
+    ]},
+    { "id": "handover", "highlight": "take the bar", "phrases": [
+      { "spk": "narrator", "text": "He stood beside Hana and said:", "say": "He stood beside Hana and said.", "pause": 0.25 },
+      { "spk": "amir", "text": "You take the bar today.", "pause": 0.25, "dir": "trusting, practical" },
+      { "spk": "amir", "text": "I'll call out the orders and help you line them up.", "pause": 0.4, "dir": "reassurance" }
+    ]},
+    { "id": "refund", "highlight": "step by step", "phrases": [
+      { "spk": "narrator", "text": "Then he walked over to Daniel, and showed him, step by step, how to handle a refund.", "pause": 0.4, "dir": "calm coaching rhythm" }
+    ]},
+    { "id": "struggle", "highlight": "useless", "phrases": [
+      { "spk": "narrator", "text": "It wasn't smooth.", "pause": 0.25 },
+      { "spk": "narrator", "text": "The queue moved slower.", "pause": 0.25 },
+      { "spk": "narrator", "text": "One customer sighed loudly.", "pause": 0.4, "dir": "sigh SFX in the gap" },
+      { "spk": "narrator", "text": "For the first hour, Amir felt completely useless.", "speed": 0.94, "pause": 0.5 }
+    ]},
+    { "id": "quote", "highlight": "growing others", "no_captions": true, "phrases": [
+      { "spk": "narrator", "text": "Jack Welch, the former boss of General Electric, put it simply in his book Winning:", "say": "Jack Welch, the former boss of General Electric, put it simply in his book, Winning.", "pause": 0.4, "dir": "slower, lower" },
+      { "spk": "narrator", "text": "When you become a leader,", "speed": 0.9, "pause": 0.35 },
+      { "spk": "narrator", "text": "success is all about growing others.", "speed": 0.9, "pause": 0.6, "dir": "gentle stress on 'growing others'" }
+    ]},
+    { "id": "friday", "highlight": "faster", "phrases": [
+      { "spk": "narrator", "text": "By Friday, Hana was faster than she'd ever been,", "speed": 1.02, "pause": 0.15, "dir": "brighter" },
+      { "spk": "narrator", "text": "and she even suggested a better way to set up the cups.", "speed": 1.02, "pause": 0.3 },
+      { "spk": "narrator", "text": "Daniel handled two refunds on his own.", "pause": 0.4 }
+    ]},
+    { "id": "floor", "highlight": "spot problems", "phrases": [
+      { "spk": "narrator", "text": "And Amir finally had time to walk the floor, chat with regulars,", "pause": 0.15, "dir": "relaxed confidence" },
+      { "spk": "narrator", "text": "and spot problems before Mr. Lim did.", "say": "and spot problems before Mister Lim did.", "pause": 0.4 }
+    ]},
+    { "id": "best_day", "highlight": "best day", "phrases": [
+      { "spk": "narrator", "text": "He didn't make a single drink during the rush.", "speed": 0.94, "pause": 0.45, "dir": "the paradox, slow" },
+      { "spk": "narrator", "text": "It was his best day as a supervisor so far.", "pause": 0.5 }
+    ]},
+    { "id": "script", "highlight": "one task", "phrases": [
+      { "spk": "narrator", "text": "Try this one this week.", "pause": 0.3, "dir": "direct coach" },
+      { "spk": "narrator", "text": "Hand over one task.", "pause": 0.3 },
+      { "spk": "narrator", "text": "Teach it once, then let someone else own it, even if they're slower at first.", "pause": 0.45 }
+    ]},
+    { "id": "book", "highlight": "hafiz isham", "phrases": [
+      { "spk": "narrator", "text": "Amir's story is from The Foundation to Be a Leader, Volume 1, by Hafiz Isham.", "pause": 0.25, "dir": "warm, brief, not a sales voice" },
+      { "spk": "narrator", "text": "This was Chapter 1.", "pause": 0.4 }
+    ]},
+    { "id": "teaser", "highlight": "laminates", "phrases": [
+      { "spk": "narrator", "text": "Next episode: Amir makes rules.", "say": "Next episode. Amir makes rules.", "pause": 0.45, "dir": "dry humour" },
+      { "spk": "narrator", "text": "He even laminates them.", "pause": 0.3 },
+      { "spk": "narrator", "text": "What could go wrong?", "pause": 0.6, "dir": "underplay; laminator answers" }
+    ]},
+    { "id": "outro", "highlight": "", "hold": 2.5, "phrases": [] }
+  ]
+}
