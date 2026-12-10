@@ -1,0 +1,105 @@
+{
+ "reconstruction": {
+  "max_abs_diff": 39,
+  "pixels_diff_gt8": 1285,
+  "pixels_diff_gt16": 90,
+  "mean_diff_inside_character": 0.0398,
+  "pixels_gt8_where_A4_was_lighter_halo": 1106
+ },
+ "joint_limits": {
+  "head@-10": 3469,
+  "head@10": 3649,
+  "neck@-6": 2087,
+  "neck@6": 2136,
+  "torso@-6": 11455,
+  "torso@6": 11319,
+  "pelvis@-5": null,
+  "pelvis@5": null,
+  "apron_skirt@-4": 54169,
+  "apron_skirt@4": 50691,
+  "upperarm_far@-8": 4338,
+  "upperarm_far@72": 1989,
+  "forearm_far@-5": 2994,
+  "forearm_far@115": 2967,
+  "hand_far@-20": 661,
+  "hand_far@20": 694,
+  "upperarm_near@-8": 2925,
+  "upperarm_near@60": 16527,
+  "forearm_near@-5": 2995,
+  "forearm_near@115": 5564,
+  "hand_near@-20": 706,
+  "hand_near@20": 709,
+  "thigh_far@-6": 6757,
+  "thigh_far@6": 6481,
+  "shin_far@-12": 10273,
+  "shin_far@2": 10299,
+  "foot_far@-6": 2506,
+  "foot_far@6": 2531,
+  "thigh_near@-6": 7766,
+  "thigh_near@6": 7442,
+  "shin_near@-12": 10319,
+  "shin_near@2": 10332,
+  "foot_near@-6": 2456,
+  "foot_near@6": 2473
+ },
+ "blink": [
+  "far eye: closed-lid centre is +2.9 px horizontal, +10.2 px vertical from the open eye centre",
+  "near eye: closed-lid centre is -0.4 px horizontal, +10.1 px vertical from the open eye centre"
+ ],
+ "poses": {
+  "Neutral standing": {},
+  "Reaching forward": {
+   "torso": -3,
+   "head": -3,
+   "upperarm_far": 70,
+   "forearm_far": 18,
+   "hand_far": -12,
+   "upperarm_near": 6
+  },
+  "Half-curled hesitation": {
+   "torso": -1.5,
+   "head": 2,
+   "upperarm_far": 48,
+   "forearm_far": 32,
+   "hand_far": 12
+  },
+  "Bent elbow": {
+   "upperarm_near": 12,
+   "forearm_near": 105,
+   "hand_near": -18,
+   "head": -3
+  },
+  "Open conversational gesture": {
+   "torso": -2,
+   "upperarm_near": 28,
+   "forearm_near": 72,
+   "hand_near": -18,
+   "upperarm_far": 10,
+   "forearm_far": 20,
+   "head": 3
+  },
+  "Subtle weight shift (feet planted by IK)": {
+   "pelvis": 1.0,
+   "torso": -2.0,
+   "neck": 1.0,
+   "head": -2.0,
+   "apron_skirt": -1.0,
+   "_offset": [
+    5,
+    2
+   ],
+   "upperarm_far": -3,
+   "upperarm_near": 4,
+   "thigh_far": 2.13,
+   "shin_far": -5.87,
+   "foot_far": 2.74,
+   "thigh_near": 4.53,
+   "shin_near": -10.77,
+   "foot_near": 5.24
+  }
+ },
+ "weight_shift_ankle_slide_px": [
+  0.0,
+  0.0
+ ]
+}
