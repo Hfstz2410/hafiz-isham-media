@@ -1,34 +1,57 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../engine/tokens.css">
+<!-- V4.1 typography specimen. Open with ?bg=navy | ?bg=bar | ?bg=lim (bar/lim need a background image next to this file). -->
 <style>
-*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#0E1F33;color:#FBF4E6;font-family:Manrope;position:relative;overflow:hidden}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:var(--ink) center/cover;color:var(--warm);font-family:var(--text);position:relative;overflow:hidden}
 .grain{position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .07'/></feComponentTransfer></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-/* restored V2 identifier, refined: fixed screen space, ink plate, readable on light + dark */
-.id{position:absolute;left:84px;top:210px;display:flex;align-items:center;gap:14px;background:rgba(14,31,51,.9);border:1.5px solid rgba(242,177,52,.55);
-  padding:14px 24px 14px 18px;border-radius:999px;font:800 30px Manrope;letter-spacing:.06em}
-.id .st{width:30px;height:30px;position:relative}.id .st i{position:absolute;left:50%;transform:translateX(-50%);height:6px;border-radius:2px;background:#929FAE}
-.id b{color:#F2B134}
-.sec{position:absolute;left:84px;right:84px}
-.lab{font:700 24px Manrope;letter-spacing:.12em;color:#929FAE;margin-bottom:10px}
-.cap{background:rgba(14,31,51,.92);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px 30px 22px;max-width:850px}
-.who{font:800 30px Manrope;letter-spacing:.1em;color:#F2B134;margin-bottom:8px}
-.dl{font:700 58px/1.18 Manrope}.dl em{font-style:normal;color:#F2B134}
-.nar{font:600 50px/1.22 Manrope}
-.hero{font:800 128px/0.98 Sora;letter-spacing:-.02em}.hero span{color:#F2B134}
-.lead{font:700 58px/1.2 Manrope;color:#FBF4E6}
-.src{font:600 28px Manrope;color:#AEB8C4}
+/* Episode ID plate: fixed screen space; mark = 3 steps + dot, sized to stay readable at 36 px */
+.id{position:absolute;left:var(--safe-x);top:212px;display:flex;align-items:center;gap:14px;background:rgba(14,31,51,.92);border:2px solid rgba(242,177,52,.6);
+  padding:12px 26px 12px 16px;border-radius:999px;font:800 30px var(--text);letter-spacing:.04em;box-shadow:var(--cap-shadow)}
+.id svg{width:36px;height:36px}.id b{color:var(--gold)}
+.sec{position:absolute;left:var(--safe-x);right:var(--safe-x)}
+.lab{font:700 28px var(--text);letter-spacing:.06em;color:var(--slate-lt);margin-bottom:12px}
+.cap{background:rgba(14,31,51,.92);border-radius:var(--cap-radius);padding:var(--cap-pad-y) var(--cap-pad-x) 24px;max-width:var(--cap-max);box-shadow:var(--cap-shadow);display:inline-block}
+.who{font:800 var(--t-label)/1 var(--text);letter-spacing:var(--tracking-label);color:var(--gold);margin-bottom:var(--gap-speaker);display:flex;align-items:center;gap:10px}
+.who:before{content:"";width:18px;height:3px;background:var(--gold);border-radius:2px}
+.dl{font:700 58px/1.16 var(--text)}.dl em{font-style:normal;color:var(--gold)}
+.nar{font:600 50px/1.22 var(--text)}
+.hero{font:800 128px/0.98 var(--display);letter-spacing:-.02em}.hero span{color:var(--gold)}
+.lead{font:700 58px/1.2 var(--text)}
+.src{font:600 var(--t-source) var(--text);color:#B9C2CD}
 .row{display:flex;gap:24px;align-items:baseline;border-top:1px solid rgba(255,255,255,.12);padding:10px 0}
-.row .k{width:370px;font:600 24px Manrope;color:#929FAE}
-</style></head><body><div class="grain"></div>
-<div class="id"><div class="st"><i style="top:22px;width:28px"></i><i style="top:13px;width:20px;background:#A7B2C0"></i><i style="top:4px;width:12px;background:#BCC5D0"></i><i style="top:-6px;width:8px;height:8px;border-radius:50%;background:#F2B134"></i></div>AMIR'S FIRST YEAR <b>· EP 01</b></div>
-<div class="sec" style="top:340px"><div class="lab">TYPOGRAPHY SYSTEM · V4 PROPOSAL</div>
-<div class="row"><div class="k">Hero 128 · Sora 800</div><div style="font:800 64px Sora">GROWING</div></div>
-<div class="row"><div class="k">Display 88 · Sora 800</div><div style="font:800 56px Sora">Follow the series</div></div>
-<div class="row"><div class="k">Scene head 68 · Sora 700</div><div style="font:700 48px Sora">Monday</div></div>
-<div class="row"><div class="k">Dialogue 58 · Manrope 700</div><div style="font:700 44px Manrope">I need a leader.</div></div>
-<div class="row"><div class="k">Caption 50 · Manrope 600</div><div style="font:600 40px Manrope">Long queue again.</div></div>
-<div class="row"><div class="k">ID / speaker 30 · 800</div><div style="font:800 30px Manrope;letter-spacing:.1em;color:#F2B134">MR. LIM</div></div>
-<div class="row"><div class="k">Support / source 28</div><div class="src">Jack Welch, Winning (2005)</div></div></div>
-<div class="sec" style="top:1120px"><div class="lead">When you become a leader,<br>success is all about</div><div class="hero" style="margin-top:14px">GROWING<br><span>OTHERS.</span></div>
-<div class="src" style="margin-top:22px">Jack Welch with Suzy Welch, <i>Winning</i> (2005)</div></div>
-<div class="sec" style="top:1620px"><div class="cap"><div class="who">MR. LIM</div><div class="dl">I promoted you because<br>I need a <em>leader.</em></div></div></div>
-</body></html>
+.row .k{width:380px;font:600 26px var(--text);color:var(--slate-lt)}
+.safe{position:absolute;inset:0;pointer-events:none}
+.safe i{position:absolute;border:2px dashed rgba(242,177,52,.85)}
+.safe s{position:absolute;font:700 22px var(--text);color:#F2B134;text-decoration:none;background:rgba(14,31,51,.8);padding:2px 8px;border-radius:6px}
+.hide{display:none}
+</style></head><body>
+<div class="grain"></div>
+<div class="id"><svg viewBox="0 0 36 36"><rect x="4" y="26" width="28" height="7" rx="2" fill="#7F8DA0"/><rect x="9" y="17" width="18" height="7" rx="2" fill="#A7B2C0"/><rect x="13" y="8" width="10" height="7" rx="2" fill="#D3DAE2"/><circle cx="18" cy="3.6" r="3.4" fill="#F2B134"/></svg>AMIR'S FIRST YEAR <b>· EP 01</b></div>
+<div id="navy">
+ <div class="sec" style="top:330px"><div class="lab">TYPOGRAPHY · V4.1</div>
+  <div class="row"><div class="k">Hero 128 · Sora 800</div><div style="font:800 64px Sora">GROWING</div></div>
+  <div class="row"><div class="k">Display 88 · Sora 800</div><div style="font:800 56px Sora">Follow the series</div></div>
+  <div class="row"><div class="k">Scene head 68 · Sora 700</div><div style="font:700 48px Sora">Monday</div></div>
+  <div class="row"><div class="k">Dialogue 58 · Manrope 700</div><div style="font:700 44px Manrope">I need a leader.</div></div>
+  <div class="row"><div class="k">Caption 50 · Manrope 600</div><div style="font:600 40px Manrope">Long queue again.</div></div>
+  <div class="row"><div class="k">ID / speaker 30 · 800</div><div style="font:800 30px Manrope;letter-spacing:.06em;color:#F2B134">MR. LIM</div></div>
+  <div class="row"><div class="k">Source / support 30 · 600</div><div class="src">Jack Welch, Winning (2005)</div></div></div>
+ <div class="sec" style="top:1130px"><div class="lead">When you become a leader,<br>success is all about</div><div class="hero" style="margin-top:14px">GROWING<br><span>OTHERS.</span></div>
+  <div class="src" style="margin-top:22px">Jack Welch with Suzy Welch, <i>Winning</i> (2005)</div></div>
+</div>
+<div class="sec" style="top:1360px" id="caps">
+  <div class="cap" id="dlg"><div class="who">MR. LIM</div><div class="dl">I promoted you because<br>I need a <em>leader.</em></div></div>
+</div>
+<div class="sec hide" style="top:1360px" id="narr"><div class="cap"><div class="nar">Amir's hands are <span style="color:#F2B134">itching.</span></div></div></div>
+<div class="safe hide" id="safe">
+  <i style="left:0;right:0;top:0;height:200px;border-width:0 0 2px 0"></i><s style="left:20px;top:160px">TOP BAR · keep clear above 200</s>
+  <i style="left:940px;right:0;top:200px;bottom:380px;border-width:0 0 0 2px"></i><s style="left:820px;top:640px">RIGHT RAIL</s>
+  <i style="left:0;right:0;bottom:0;height:300px;border-width:2px 0 0 0"></i><s style="left:20px;top:1630px">CAPTION BAR · keep clear below 1620</s>
+  <i style="left:84px;top:200px;bottom:300px;border-width:0 0 0 2px"></i><i style="left:996px;top:200px;bottom:300px;border-width:0 0 0 2px"></i>
+</div>
+<script>
+const bg=new URLSearchParams(location.search).get("bg")||"navy";
+if(bg==="navy"){document.getElementById("caps").classList.add("hide");}
+if(bg!=="navy"){document.body.style.backgroundImage=`url(bg_${bg}.jpg)`;document.getElementById("navy").style.display="none";
+  document.getElementById("safe").classList.remove("hide");
+  if(bg==="bar"){document.getElementById("caps").classList.add("hide");document.getElementById("narr").classList.remove("hide");}}
+</script></body></html>

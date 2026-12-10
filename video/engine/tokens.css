@@ -13,9 +13,9 @@
   /* type families */
   --display: Sora, sans-serif; --text: Manrope, sans-serif;
   /* type scale (px at 1080x1920) */
-  --t-display: 120px; --t-headline: 84px; --t-dialogue: 58px; --t-caption: 50px; --t-label: 26px; --t-meta: 24px;
-  --lh-caption: 1.22; --tracking-label: 0.16em;
+  --t-display: 120px; --t-headline: 84px; --t-dialogue: 58px; --t-caption: 50px; --t-label: 30px; --t-meta: 28px; --t-source: 30px;
+  --lh-caption: 1.22; --tracking-label: 0.06em; --gap-speaker: 10px;
   /* layout + safe zones (TikTok / Reels UI: right rail x>940, bottom bar y>1700, top bar y<200) */
   --safe-x: 84px; --cap-max: 850px; --cap-low: 1360px; --cap-high: 300px;
-  --cap-radius: 14px; --cap-pad-x: 28px; --cap-pad-y: 18px;
+  --cap-radius: 16px; --cap-pad-x: 30px; --cap-pad-y: 20px; --cap-shadow: 0 10px 28px rgba(14,31,51,.28);
 }
