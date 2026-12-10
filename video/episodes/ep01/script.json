@@ -5,7 +5,7 @@
  "voices": {
   "narrator": {
    "voice": "am_michael",
-   "speed": 0.96
+   "speed": 1.0
   },
   "mr_lim": {
    "voice": "am_onyx",
@@ -49,7 +49,7 @@
      "spk": "narrator",
      "text": "Itching to grab|the machine.",
      "speed": 1.04,
-     "pause": 0.35,
+     "pause": 0.3,
      "dir": "impulse on 'grab the machine', no shout"
     }
    ]
@@ -74,7 +74,7 @@
     {
      "spk": "mr_lim",
      "text": "I promoted you because|I need a leader.",
-     "pause": 0.6,
+     "pause": 0.3,
      "dir": "calm, authoritative; small beat before 'I need a leader', stress 'leader'"
     }
    ]
@@ -92,7 +92,7 @@
     {
      "spk": "narrator",
      "text": "and wrote down everything he did during the rush.",
-     "pause": 0.4
+     "pause": 0.3
     }
    ]
   },
@@ -110,7 +110,7 @@
      "spk": "narrator",
      "text": "If he'd let her.",
      "speed": 0.9,
-     "pause": 0.5,
+     "pause": 0.3,
      "dir": "quiet, let it land"
     }
    ]
@@ -135,7 +135,7 @@
      "spk": "narrator",
      "text": "Step back, and it might all fall apart.",
      "speed": 0.94,
-     "pause": 0.35,
+     "pause": 0.3,
      "dir": "hesitation"
     }
    ]
@@ -178,7 +178,7 @@
     {
      "spk": "amir",
      "text": "I'll call out the orders|and help you line them up.",
-     "pause": 0.4,
+     "pause": 0.3,
      "dir": "reassurance"
     }
    ]
@@ -190,7 +190,7 @@
     {
      "spk": "narrator",
      "text": "Then he walked over to Daniel, and showed him, step by step, how to handle a refund.",
-     "pause": 0.4,
+     "pause": 0.3,
      "dir": "calm coaching rhythm"
     }
    ]
@@ -219,7 +219,7 @@
      "spk": "narrator",
      "text": "For the first hour, Amir felt completely useless.",
      "speed": 0.94,
-     "pause": 0.5
+     "pause": 0.3
     }
    ]
   },
@@ -278,7 +278,7 @@
     {
      "spk": "narrator",
      "text": "Daniel handled two refunds on his own.",
-     "pause": 0.4
+     "pause": 0.3
     }
    ]
   },
@@ -296,7 +296,7 @@
      "spk": "narrator",
      "text": "and spot problems before Mr. Lim did.",
      "say": "and spot problems before Mister Lim did.",
-     "pause": 0.4
+     "pause": 0.3
     }
    ]
   },
@@ -314,7 +314,7 @@
     {
      "spk": "narrator",
      "text": "It was his best day as a supervisor so far.",
-     "pause": 0.5
+     "pause": 0.3
     }
    ]
   },
@@ -336,7 +336,7 @@
     {
      "spk": "narrator",
      "text": "Teach it once, then let someone else own it, even if they're slower at first.",
-     "pause": 0.45
+     "pause": 0.3
     }
    ]
   },
@@ -353,7 +353,7 @@
     {
      "spk": "narrator",
      "text": "This was Chapter 1.",
-     "pause": 0.4
+     "pause": 0.3
     }
    ]
   },
@@ -376,7 +376,7 @@
     {
      "spk": "narrator",
      "text": "What could go wrong?",
-     "pause": 0.6,
+     "pause": 0.3,
      "dir": "underplay; laminator answers"
     }
    ]
@@ -384,7 +384,7 @@
   {
    "id": "outro",
    "highlight": "",
-   "hold": 3.5,
+   "hold": 2.5,
    "phrases": []
   }
  ]
