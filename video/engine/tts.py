@@ -41,20 +41,24 @@ def main():
         s0, cur, phs = t, t + LEAD, []
         for i, p in enumerate(sc["phrases"]):
             v = spec["voices"][p["spk"]]
-            audio, sr = k.create(p.get("say", p["text"]), voice=v["voice"], speed=p.get("speed", v["speed"]), lang="en-us")
+            clean = re.sub(r"\s*\|\s*", " ", p["text"]).strip()
+            breaks, n = [], 0
+            for part in p["text"].split("|")[:-1]:
+                n += len(part.split()); breaks.append(n - 1)
+            audio, sr = k.create(p.get("say", clean), voice=v["voice"], speed=p.get("speed", v["speed"]), lang="en-us")
             nz = np.where(np.abs(audio) > 0.008)[0]
             audio = audio[max(0, nz[0] - 240): nz[-1] + 960] if len(nz) else audio
             fn = os.path.join(out_dir, "vo", f"{sc['id']}_{i}.wav"); sf.write(fn, audio, sr)
             d = len(audio) / sr
-            phs.append({"spk": p["spk"], "text": p["text"], "file": os.path.abspath(fn), "start": round(cur, 3), "end": round(cur + d, 3),
-                        "words": word_times(p["text"], cur, cur + d)})
+            phs.append({"spk": p["spk"], "text": clean, "file": os.path.abspath(fn), "start": round(cur, 3), "end": round(cur + d, 3),
+                        "words": word_times(clean, cur, cur + d), "breaks": breaks})
             cur += d + p.get("pause", 0.3)
         end = cur + TAIL if sc["phrases"] else t + sc.get("hold", 2.5)
         end = max(end, s0 + sc.get("min", 2.0))
         scenes.append({"id": sc["id"], "start": round(s0, 3), "end": round(end, 3), "highlight": sc.get("highlight", ""),
-                       "no_captions": sc.get("no_captions", False), "phrases": phs})
+                       "no_captions": sc.get("no_captions", False), "cap": sc.get("cap", "low"), "phrases": phs})
         t = end
-    json.dump({"episode": spec["episode"], "duration": round(t, 3), "scenes": scenes}, open(os.path.join(out_dir, "cues.json"), "w"), indent=1)
+    json.dump({"episode": spec["episode"], "title": spec.get("title", ""), "duration": round(t, 3), "scenes": scenes}, open(os.path.join(out_dir, "cues.json"), "w"), indent=1)
     print(f"cues: {len(scenes)} scenes, {t:.2f} s -> {out_dir}/cues.json")
 
 

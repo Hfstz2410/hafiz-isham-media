@@ -1,0 +1,21 @@
+/* Hafiz Isham Studio: typography + layout tokens for 1080x1920 episodes (single source of truth).
+   Fonts are packaged in video/assets/fonts (OFL-1.1: Sora, Manrope). */
+@font-face { font-family: Sora; font-weight: 700; src: url(../assets/fonts/sora-latin-700-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Sora; font-weight: 800; src: url(../assets/fonts/sora-latin-800-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Manrope; font-weight: 500; src: url(../assets/fonts/manrope-latin-500-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Manrope; font-weight: 600; src: url(../assets/fonts/manrope-latin-600-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Manrope; font-weight: 700; src: url(../assets/fonts/manrope-latin-700-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Manrope; font-weight: 800; src: url(../assets/fonts/manrope-latin-800-normal.woff2) format("woff2"); font-display: block; }
+
+:root {
+  /* colour */
+  --ink: #0E1F33; --gold: #F2B134; --paper: #F5F6F3; --warm: #FBF4E6; --slate: #4A5868; --slate-lt: #929FAE; --ivory: #EDE8DC;
+  /* type families */
+  --display: Sora, sans-serif; --text: Manrope, sans-serif;
+  /* type scale (px at 1080x1920) */
+  --t-display: 120px; --t-headline: 84px; --t-dialogue: 58px; --t-caption: 50px; --t-label: 26px; --t-meta: 24px;
+  --lh-caption: 1.22; --tracking-label: 0.16em;
+  /* layout + safe zones (TikTok / Reels UI: right rail x>940, bottom bar y>1700, top bar y<200) */
+  --safe-x: 84px; --cap-max: 850px; --cap-low: 1360px; --cap-high: 300px;
+  --cap-radius: 14px; --cap-pad-x: 28px; --cap-pad-y: 18px;
+}

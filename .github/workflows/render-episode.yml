@@ -15,7 +15,7 @@ on:
         default: "hook,recap"
       stills:
         description: "stills: scene@seconds list"
-        default: "hook@0.8,recap@6.5,handover@5.5,quote@10.5,outro@2.3"
+        default: "hook@0.9,recap@6.75,handover@4.6,quote@11.6,outro@3.2"
 
 permissions:
   contents: read

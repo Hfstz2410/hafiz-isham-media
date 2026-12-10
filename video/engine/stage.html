@@ -1,70 +1,78 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
+<link rel="stylesheet" href="tokens.css">
 <style>
-@font-face{font-family:Archivo;font-weight:800;src:url(../node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff2)}
-@font-face{font-family:Archivo;font-weight:600;src:url(../node_modules/@fontsource/archivo/files/archivo-latin-600-normal.woff2)}
-@font-face{font-family:Inter;font-weight:400;src:url(../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
-@font-face{font-family:Inter;font-weight:600;src:url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
-@font-face{font-family:Gelasio;font-weight:500;font-style:italic;src:url(../node_modules/@fontsource/gelasio/files/gelasio-latin-500-italic.woff2)}
-@font-face{font-family:Gelasio;font-weight:600;font-style:normal;src:url(../node_modules/@fontsource/gelasio/files/gelasio-latin-600-normal.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#0E1F33}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
-#ui{position:absolute;inset:0;pointer-events:none;font-family:Inter}
-.series{position:absolute;left:64px;top:84px;padding:12px 22px;border-radius:30px;background:rgba(14,31,51,.86);color:#F5F6F3;
-  font:800 28px Archivo;letter-spacing:2px}
-.series b{color:#F2B134;font-weight:800}
-#cap{position:absolute;left:72px;width:850px;top:1290px;display:none}
-#cap .who{display:inline-block;font:800 26px Archivo;letter-spacing:3px;color:#0E1F33;background:#F2B134;padding:6px 14px;border-radius:8px;margin-bottom:12px}
-#cap .txt{display:inline;font:600 54px/1.28 Inter;color:#F5F6F3;background:rgba(14,31,51,.82);box-decoration-break:clone;-webkit-box-decoration-break:clone;
-  padding:6px 18px;border-radius:14px}
-#cap.dialogue .txt{font:600 52px/1.28 Inter;background:rgba(245,246,243,.94);color:#0E1F33}
-#cap .w{opacity:.45}
-#cap .w.on{opacity:1}
-#cap .hl{color:#F2B134}
-#cap.dialogue .hl{color:#B07A0E}
+#ui{position:absolute;inset:0;pointer-events:none}
+/* episode identifier: editorial, two levels, no pill */
+#series{position:absolute;left:var(--safe-x);top:208px;font-family:var(--text);color:var(--paper);text-shadow:0 1px 10px rgba(14,31,51,.35)}
+#series .a{font:700 var(--t-meta)/1 var(--text);letter-spacing:var(--tracking-label);opacity:.92}
+#series .b{margin-top:10px;font:700 var(--t-label)/1 var(--text);letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+#series .b i{font-style:normal;color:var(--gold);font-family:var(--display);font-weight:800}
+#series .b u{text-decoration:none;display:inline-block;width:28px;height:2px;background:var(--gold);opacity:.9}
+#series.dark{color:var(--ink);text-shadow:none}
+/* captions: one coherent block, max 2 lines, balanced, no grey karaoke */
+#cap{position:absolute;left:var(--safe-x);max-width:var(--cap-max);display:none}
+#cap .who{font:800 var(--t-label)/1 var(--text);letter-spacing:var(--tracking-label);color:var(--gold);margin:0 0 12px 4px}
+#cap .blk{background:rgba(14,31,51,.86);border-radius:var(--cap-radius);padding:var(--cap-pad-y) var(--cap-pad-x);
+  font:600 var(--t-caption)/var(--lh-caption) var(--text);color:var(--warm);text-wrap:balance;letter-spacing:-.005em}
+#cap.dialogue .blk{font:700 var(--t-dialogue)/1.18 var(--text);border-left:6px solid var(--gold)}
+#cap .k{transition:none}
+#cap .k.on{color:var(--gold)}
 </style></head>
 <body>
 <svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
   <defs>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch"/>
       <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="table" tableValues="0 0.06"/></feComponentTransfer>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.07"/></feComponentTransfer>
     </filter>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
-    <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0E1F33" flood-opacity=".22"/></filter>
-    <radialGradient id="lamp" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#FFE3A6" stop-opacity=".75"/><stop offset="1" stop-color="#FFE3A6" stop-opacity="0"/></radialGradient>
-    <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#0E1F33" stop-opacity="0"/><stop offset="1" stop-color="#0E1F33" stop-opacity=".55"/></radialGradient>
-    <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#8E98A6"/><stop offset=".45" stop-color="#D9DEE5"/><stop offset="1" stop-color="#7C8696"/></linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.05"/></feComponentTransfer>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0E1F33" flood-opacity=".2"/></filter>
+    <radialGradient id="lamp" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#FFE3A6" stop-opacity=".7"/><stop offset="1" stop-color="#FFE3A6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="50%" cy="45%" r="80%"><stop offset=".65" stop-color="#0E1F33" stop-opacity="0"/><stop offset="1" stop-color="#0E1F33" stop-opacity=".28"/></radialGradient>
+    <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#7F8998"/><stop offset=".18" stop-color="#C9CFD8"/><stop offset=".42" stop-color="#EEF1F5"/><stop offset=".62" stop-color="#B7BFCA"/><stop offset="1" stop-color="#6F7988"/></linearGradient>
+    <linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset="1" stop-color="#8B95A3"/></linearGradient>
+    <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6245"/><stop offset="1" stop-color="#6E4E37"/></linearGradient>
   </defs>
   <g id="world"></g>
   <rect id="tint" width="1080" height="1920" fill="#C9B48A" opacity="0" style="mix-blend-mode:multiply"/>
   <rect id="vignette" width="1080" height="1920" fill="url(#vig)" opacity="0"/>
   <rect id="flash" width="1080" height="1920" fill="#F5F6F3" opacity="0"/>
-  <rect width="1080" height="1920" filter="url(#grain)" opacity="1"/>
+  <rect width="1080" height="1920" filter="url(#grain)"/>
 </svg>
-<div id="ui"><div class="series" id="series"></div><div id="cap"><div class="who" id="who"></div><br><span class="txt" id="txt"></span></div></div>
+<div id="ui">
+  <div id="series"><div class="a">AMIR'S FIRST YEAR</div><div class="b"><i id="epn"></i><u></u><span id="ept"></span></div></div>
+  <div id="cap"><div class="who" id="who"></div><div class="blk" id="txt"></div></div>
+</div>
 <script src="../node_modules/gsap/dist/gsap.min.js"></script>
 <script src="rig.js"></script>
 <script src="sets.js"></script>
 <script>
-/* Frame-driven stage. render.py sets window.CUES and window.SCENES before load, then calls seek(t) per frame. */
-window.addEventListener("DOMContentLoaded", () => {
+/* Frame-driven stage. render.py sets window.CUES before load, then calls seek(t) per frame. */
+window.addEventListener("DOMContentLoaded", async () => {
+  await document.fonts.load("800 40px Sora"); await document.fonts.load("700 40px Manrope"); await document.fonts.load("600 40px Manrope");
   const ep = new URLSearchParams(location.search).get("ep");
   const s = document.createElement("script"); s.src = `../episodes/${ep}/scenes.js`;
   s.onload = () => {
     const tl = gsap.timeline({ paused: true });
     const world = document.getElementById("world");
-    document.getElementById("series").innerHTML = `AMIR'S FIRST YEAR · <b>EP ${CUES.episode}</b>`;
+    document.getElementById("epn").textContent = String(CUES.episode).padStart(2, "0");
+    document.getElementById("ept").textContent = (CUES.title || "").toUpperCase();
     for (const cue of CUES.scenes) {
       const build = window.EPISODE[cue.id];
       if (!build) continue;
       const layer = Rig.g(world, "sc-" + cue.id);
-      tl.set(layer, { autoAlpha: 0 }, 0);
-      tl.set(layer, { autoAlpha: 1 }, cue.start);
-      tl.set(layer, { autoAlpha: 0 }, cue.end);
+      tl.set(layer, { autoAlpha: 0 }, 0); tl.set(layer, { autoAlpha: 1 }, cue.start); tl.set(layer, { autoAlpha: 0 }, cue.end);
       build(layer, cue, tl);
     }
     tl.to({}, { duration: CUES.duration }, 0);
@@ -73,23 +81,28 @@ window.addEventListener("DOMContentLoaded", () => {
   document.body.appendChild(s);
 });
 
-/* captions: one phrase at a time; words light up as spoken; dialogue gets a speaker tag + light card */
+/* Captions: whole phrase shown at once (no grey karaoke); the scene keyword turns gold as it is spoken.
+   "|" in the script text = intentional line break. Position per scene: cap "low" | "high" | "none". */
 const NAMES = { mr_lim: "MR. LIM", amir: "AMIR", hana: "HANA", daniel: "DANIEL", kak_ros: "KAK ROS" };
 function caption(t) {
   const cap = document.getElementById("cap");
   for (const sc of CUES.scenes) {
-    if (t < sc.start || t >= sc.end || sc.no_captions) continue;
+    if (t < sc.start || t >= sc.end || sc.no_captions || sc.cap === "none") continue;
     for (const p of sc.phrases) {
-      if (t < p.start - 0.05 || t > p.end + 0.25) continue;
+      if (t < p.start - 0.06 || t > p.end + 0.3) continue;
       const hl = (sc.highlight || "").toLowerCase().split(" ").filter(Boolean);
-      document.getElementById("txt").innerHTML = p.words.map(([w, a]) => {
+      document.getElementById("txt").innerHTML = p.words.map(([w, a], i) => {
         const k = w.toLowerCase().replace(/[^a-z']/g, "");
-        return `<span class="w${t >= a ? " on" : ""}${hl.includes(k) ? " hl" : ""}">${w}</span>`;
-      }).join(" ");
+        const span = hl.includes(k) ? `<span class="k${t >= a ? " on" : ""}">${w}</span>` : w;
+        return span + ((p.breaks || []).includes(i) ? "<br>" : " ");
+      }).join("");
       const dlg = p.spk !== "narrator";
       cap.className = dlg ? "dialogue" : "";
-      const who = document.getElementById("who"); who.style.display = dlg ? "inline-block" : "none"; who.textContent = NAMES[p.spk] || "";
-      cap.style.display = "block"; return;
+      const who = document.getElementById("who"); who.style.display = dlg ? "block" : "none"; who.textContent = NAMES[p.spk] || "";
+      cap.style.display = "block";
+      cap.style.top = ""; cap.style.bottom = "";
+      if (sc.cap === "high") cap.style.top = "var(--cap-high)"; else cap.style.top = "var(--cap-low)";
+      return;
     }
   }
   cap.style.display = "none";
@@ -97,6 +110,7 @@ function caption(t) {
 window.seek = (t) => {
   window.TL.seek(t, false);
   for (const c of (window.CAMS || [])) c.setAttribute("transform", `translate(${c.__p.x} ${c.__p.y}) scale(${c.__p.k})`);
+  document.getElementById("series").className = (window.SERIES_DARK || []).some(([a, b]) => t >= a && t < b) ? "dark" : "";
   caption(t); return true;
 };
 </script>
