@@ -78,13 +78,16 @@
         warnings.push(`${rig.man.character}.${id} ${ang.toFixed(2)} outside ${lo}..${hi} (clamped)`);
         ang = Math.min(hi, Math.max(lo, ang));
       }
-      const R = rotAbout(p.pivot_model[0], p.pivot_model[1], ang);
+      let R = rotAbout(p.pivot_model[0], p.pivot_model[1], ang);
+      const tx = +state[id + "_dx"] || 0, ty = +state[id + "_dy"] || 0;   // small slides (breathing), parent space
+      if (tx || ty) R = mul([1, 0, tx, 0, 1, ty], R);
       let m;
       if (p.parent) m = mul(M(p.parent), R);
       else m = mul(mul(P, [1, 0, +state._offset_x || 0, 0, 1, +state._offset_y || 0]), R);
       world[id] = m;
       return m;
     };
+    rig.world = world;
     for (const id of Object.keys(byId)) {
       const p = byId[id], m = M(id);
       p._g.setAttribute("transform", `matrix(${m[0]} ${m[3]} ${m[1]} ${m[4]} ${m[2]} ${m[5]})`);

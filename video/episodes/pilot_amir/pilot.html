@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#EDE8DC}</style></head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="display:block">
+  <defs><filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  <rect width="1080" height="1920" fill="#EDE8DC"/>
+  <ellipse id="contact" cx="694" cy="1714" rx="235" ry="18" fill="#0E1F33" opacity="0.10" filter="url(#blur)"/>
+  <g id="host"></g>
+  <g id="debug" style="display:none"></g>
+</svg>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../assets/chars/amir/manifest.js"></script>
+<script src="../../engine/cutrig.js"></script>
+<script>
+/* Amir pilot (Stage 5): 7.0 s, plain background, no camera, no type. Pose-to-pose with GSAP on rig.state;
+   breathing, blinks and planted feet (2-bone IK) are computed from t so every frame is deterministic. */
+const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
+const PLACE = { x: 200, y: 243, scale: 1 };
+const man = window.RIG_MANIFESTS.amir, J = man.joints;
+const rig = CutRig.create(document.getElementById("host"), man, "../../assets/chars/amir/", PLACE);
+const s = rig.state;
+s.exhale = 0;               // extra torso drop on the exhale (px)
+s.torso_dy = 0;
+const v = s._var;
+
+const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
+const SET = (t, o) => tl.set(v, o, t);
+SET(0, { face: "neutral", hand_far: "relaxed_a4", hand_near: "relaxed_a4" });
+
+// 1.0-1.8 weight shift onto his near leg; skirt follows late (secondary)
+tl.to(s, { pelvis: 1.0, _offset_x: 5, _offset_y: 2, torso: -1.5, head: 0.6, duration: 0.8 }, 1.0);
+tl.to(s, { apron_skirt: -1.4, duration: 0.45, ease: "power2.out" }, 1.15);
+tl.to(s, { apron_skirt: 0.4, duration: 0.5, ease: "sine.inOut" }, 1.6);
+tl.to(s, { apron_skirt: 0, duration: 0.5, ease: "sine.inOut" }, 2.1);
+// 1.6 attention: expression first, head follows 5 frames later (leads toward the machine, screen-left)
+SET(1.6, { face: "eager" });
+tl.to(s, { head: -4.5, neck: -1.5, duration: 0.55, ease: "power2.out" }, 1.77);
+// 2.4-3.0 anticipation: small pull back and shoulder dip before the reach
+tl.to(s, { upperarm_far: -6, forearm_far: 10, hand_far: 9, torso_dy: 2.5, duration: 0.5, ease: "power2.in" }, 2.45);
+// 3.0-3.8 reach on an arc: shoulder leads, elbow and hand overlap behind it
+tl.to(s, { upperarm_far: 62, torso: -3.5, head: -5.5, torso_dy: 0, duration: 0.75, ease: "power3.out" }, 3.0);
+tl.to(s, { forearm_far: 22, duration: 0.7, ease: "power3.out" }, 3.07);
+tl.to(s, { hand_far: -10, duration: 0.6, ease: "power2.out" }, 3.14);
+SET(3.2, { hand_far: "reach" });
+// 3.8-4.6 hesitation: stops short, fingers half-curl, glance back
+tl.to(s, { upperarm_far: 57, forearm_far: 26, duration: 0.35, ease: "power2.out" }, 3.78);
+tl.to(s, { hand_far: 8, duration: 0.3, ease: "power2.out" }, 3.84);
+SET(3.86, { hand_far: "halfcurl" });
+SET(3.92, { face: "tense" });
+SET(4.18, { face: "hesitant" });                       // eyes go first (drawn sideways glance)
+tl.to(s, { head: 1.5, neck: 0.5, duration: 0.45, ease: "power2.out" }, 4.32);  // head follows the eyes
+tl.to(s, { upperarm_far: 55.5, duration: 0.45, ease: "sine.inOut" }, 4.13);   // micro-drift in the hold
+// 4.6-5.6 withdrawal: shoulder leads, forearm and hand drag and settle with a small overshoot
+tl.to(s, { upperarm_far: 2, torso: -1.2, duration: 0.85, ease: "power2.inOut" }, 4.6);
+tl.to(s, { forearm_far: 4, duration: 0.8, ease: "power2.inOut" }, 4.68);
+tl.to(s, { forearm_far: 0, duration: 0.3, ease: "back.out(2)" }, 5.48);
+tl.to(s, { hand_far: -7, duration: 0.55, ease: "power2.inOut" }, 4.76);
+tl.to(s, { hand_far: 0, duration: 0.4, ease: "back.out(1.8)" }, 5.31);
+SET(5.0, { hand_far: "relaxed_a4" });
+// 5.6-7.0 exhale, expression resolves, small nod, weight settles back
+SET(5.62, { face: "relieved" });
+tl.to(s, { exhale: 3.5, duration: 0.5, ease: "power2.out" }, 5.6);
+tl.to(s, { exhale: 0.8, duration: 0.8, ease: "sine.inOut" }, 6.1);
+tl.to(s, { head: 3.5, duration: 0.22, ease: "power2.out" }, 5.95);
+tl.to(s, { head: 0, duration: 0.45, ease: "power2.inOut" }, 6.17);
+tl.to(s, { pelvis: 0.4, _offset_x: 2, _offset_y: 1, torso: -0.5, duration: 0.9 }, 5.9);
+SET(6.35, { face: "smile" });
+tl.to({}, { duration: 0.01 }, 6.99);
+const DUR = 7.0;
+
+// ---- procedural layers from t ----
+const BLINKS = [0.6, 6.55];                 // each blink: 3 frames closed
+function blinking(t) { return BLINKS.some(b => t >= b - 1e-6 && t < b + 0.1); }
+function legsIK() {                          // keep both ankles exactly where they were in A4
+  const p = s.pelvis * Math.PI / 180, c = Math.cos(p), sn = Math.sin(p);
+  const [rx, ry] = J.root;
+  for (const side of ["far", "near"]) {
+    const [hx, hy] = J["hip_" + side], [kx, ky] = J["knee_" + side], [ax, ay] = J["ankle_" + side];
+    const H2 = [c * (hx - rx) - sn * (hy - ry) + rx + s._offset_x, sn * (hx - rx) + c * (hy - ry) + ry + s._offset_y];
+    const L1 = Math.hypot(kx - hx, ky - hy), L2 = Math.hypot(ax - kx, ay - ky);
+    const dvx = ax - H2[0], dvy = ay - H2[1], dist = Math.min(Math.hypot(dvx, dvy), L1 + L2 - 1e-3);
+    const a = Math.acos((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist)), base = Math.atan2(dvy, dvx);
+    const k1 = [H2[0] + L1 * Math.cos(base + a), H2[1] + L1 * Math.sin(base + a)];
+    const k2 = [H2[0] + L1 * Math.cos(base - a), H2[1] + L1 * Math.sin(base - a)];
+    const K2 = k1[0] < k2[0] ? k1 : k2;      // knee bends forward (screen-left)
+    const ang = (x, y) => Math.atan2(y, x) * 180 / Math.PI;
+    const thighW = ang(K2[0] - H2[0], K2[1] - H2[1]) - ang(kx - hx, ky - hy);
+    const shinW = ang(ax - K2[0], ay - K2[1]) - ang(ax - kx, ay - ky);
+    s["thigh_" + side] = thighW - s.pelvis; s["shin_" + side] = shinW - thighW; s["foot_" + side] = -shinW;
+  }
+}
+function render(t) {
+  tl.seek(Math.min(t, tl.duration()), false);
+  // breathing: ~3.4 s cycle, chest rises 2 px; the exhale adds a drop
+  const br = 1 - Math.cos(2 * Math.PI * t / 3.4);
+  const animDy = s.torso_dy;                                // the timeline's own value
+  s.torso_dy = animDy - 1.0 * br + s.exhale;
+  const headAnim = s.head;
+  s.head = headAnim + 0.35 * Math.sin(2 * Math.PI * t / 2.9);
+  legsIK();
+  const face = v.face;
+  if (blinking(t)) v.face = "closed";
+  rig.apply();
+  v.face = face; s.torso_dy = animDy; s.head = headAnim;   // keep the timeline's own values clean
+  if (DEBUG) drawDebug(t);
+}
+
+// ---- debug overlay: pivots + wrist arc ----
+const NS = "http://www.w3.org/2000/svg", dbg = document.getElementById("debug");
+let TRAIL = [];
+function wristAt() {
+  const m = rig.world.hand_far, [x, y] = J.wrist_far;
+  return [m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5]];
+}
+function drawDebug(t) {
+  dbg.style.display = ""; dbg.innerHTML = "";
+  const n = Math.round(t * 30);
+  const pts = TRAIL.slice(0, n + 1).map(p => p.join(",")).join(" ");
+  const pl = document.createElementNS(NS, "polyline");
+  pl.setAttribute("points", pts); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "#C83C3C"); pl.setAttribute("stroke-width", "3");
+  pl.setAttribute("stroke-dasharray", "2 6"); pl.setAttribute("stroke-linecap", "round"); dbg.appendChild(pl);
+  for (const p of man.parts) {
+    if (p.id === "face") continue;
+    const m = rig.world[p.id], [x, y] = p.pivot_model;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", m[0] * x + m[1] * y + m[2]); c.setAttribute("cy", m[3] * x + m[4] * y + m[5]); c.setAttribute("r", 7);
+    c.setAttribute("fill", "#F2B134"); c.setAttribute("stroke", "#0E1F33"); c.setAttribute("stroke-width", 2); dbg.appendChild(c);
+  }
+  const tx = document.createElementNS(NS, "text");
+  tx.setAttribute("x", 60); tx.setAttribute("y", 120); tx.setAttribute("font-family", "monospace"); tx.setAttribute("font-size", 34); tx.setAttribute("fill", "#0E1F33");
+  tx.textContent = `t ${t.toFixed(2)}s  frame ${n}  face ${blinking(t) ? "closed" : v.face}  hand ${v.hand_far}`;
+  dbg.appendChild(tx);
+}
+// prime: settle every tween's start state, precompute the wrist arc for the debug view
+tl.seek(tl.duration(), true); tl.seek(0, true);
+for (let i = 0; i <= DUR * 30; i++) { render(i / 30); TRAIL.push(wristAt()); }
+render(0);
+window.seekFrame = (i) => { render(i / 30); return { warn: CutRig.warnings.length }; };
+window.FRAMES = Math.round(DUR * 30);
+rig.ready().then(() => { window.READY = true; });
+</script></body></html>

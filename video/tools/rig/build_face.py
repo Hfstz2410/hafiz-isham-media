@@ -57,7 +57,20 @@ base = head.copy(); base[sup4, :3] = np.uint8(SKIN4)
 cv2.imwrite(os.path.join(CH, "parts", "head.png"), cv2.cvtColor(base, cv2.COLOR_RGBA2BGRA))
 os.makedirs(os.path.join(CH, "faces"), exist_ok=True)
 
+def clean_face(a, origin_model):
+    """drop bits that are not eyes/brows/mouth: the nose top and hair slivers at the box edges"""
+    n, lab, st, cen = cv2.connectedComponentsWithStats((a > 0.15).astype(np.uint8), connectivity=8)
+    for i in range(1, n):
+        x, y, w, h, area = st[i]; cx, cy = cen[i][0] + origin_model[0], cen[i][1] + origin_model[1]
+        mx0, my0 = x + origin_model[0], y + origin_model[1]; mx1 = mx0 + w
+        nose = 428 <= cx <= 464 and 198 <= cy <= 245 and w < 24
+        sliver = area < 150 and (my0 <= EYE_BOX[1] + 2 or mx0 <= EYE_BOX[0] + 2 or mx1 >= EYE_BOX[2] - 2)
+        if nose or sliver:
+            a[cv2.dilate((lab == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0] = 0
+    return a
+
 def save_face(name, F, a, origin_model):
+    a = clean_face(a.copy(), origin_model)
     out = np.dstack([np.clip(F, 0, 255).astype(np.uint8), np.clip(a * 255 + .5, 0, 255).astype(np.uint8)])
     ys, xs = np.nonzero(out[..., 3]); x0, y0, x1, y1 = xs.min() - 3, ys.min() - 3, xs.max() + 4, ys.max() + 4
     cv2.imwrite(os.path.join(CH, "faces", name + ".png"), cv2.cvtColor(out[y0:y1, x0:x1], cv2.COLOR_RGBA2BGRA))
@@ -159,3 +172,4 @@ for k, v in report["faces"].items():
     if v["eye_centres"] and len(v["eye_centres"]) == 2:
         dd = [np.linalg.norm(np.array(v["eye_centres"][i]) - e4[i]) for i in range(2)]
         print(f"{k:10s} eye-centre offset vs A4 neutral: {dd[0]:.2f}, {dd[1]:.2f} px")
+

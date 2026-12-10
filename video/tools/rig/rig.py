@@ -84,6 +84,8 @@ def world_mats(man, pose):
         if not (lo - 1e-6 <= ang <= hi + 1e-6) and p["id"] != "face":
             raise ValueError(f"{pid} angle {ang} outside limits {lo}..{hi}")
         R = rot_about(*p["pivot_model"], ang)
+        tx, ty = pose.get(pid + "_dx", 0.0), pose.get(pid + "_dy", 0.0)
+        if tx or ty: R = compose(np.array([[1, 0, tx], [0, 1, ty]], float), R)
         if p["parent"]: m = compose(M(p["parent"]), R)
         else:
             off = pose.get("_offset", (0, 0))

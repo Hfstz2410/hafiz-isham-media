@@ -446,16 +446,16 @@
    "view": "q3_left",
    "file": "faces/neutral.png",
    "original_size": [
-    140,
-    137
+    138,
+    131
    ],
    "canvas_size": [
-    140,
-    137
+    138,
+    131
    ],
    "origin": [
     395,
-    151
+    157
    ],
    "pivot_model": [
     503,
@@ -463,7 +463,7 @@
    ],
    "pivot_local": [
     108,
-    167
+    161
    ],
    "joint": "head",
    "rot": 0,
@@ -490,11 +490,11 @@
      "file": "faces/neutral.png",
      "origin": [
       395,
-      151
+      157
      ],
      "size": [
-      140,
-      137
+      138,
+      131
      ],
      "source": "A2 expression sheet, registered by eye centres"
     },
@@ -514,11 +514,11 @@
      "file": "faces/tense.png",
      "origin": [
       395,
-      151
+      158
      ],
      "size": [
       140,
-      135
+      128
      ],
      "source": "A2 expression sheet, registered by eye centres"
     },
@@ -529,7 +529,7 @@
       151
      ],
      "size": [
-      140,
+      130,
       135
      ],
      "source": "A2 expression sheet, registered by eye centres"
@@ -538,11 +538,11 @@
      "file": "faces/worried.png",
      "origin": [
       395,
-      151
+      157
      ],
      "size": [
-      140,
-      137
+      138,
+      131
      ],
      "source": "A2 expression sheet, registered by eye centres"
     },
@@ -550,11 +550,11 @@
      "file": "faces/relieved.png",
      "origin": [
       395,
-      151
+      156
      ],
      "size": [
-      140,
-      144
+      138,
+      139
      ],
      "source": "A2 expression sheet, registered by eye centres"
     },
@@ -562,11 +562,11 @@
      "file": "faces/smile.png",
      "origin": [
       395,
-      151
+      158
      ],
      "size": [
-      140,
-      138
+      136,
+      131
      ],
      "source": "A2 expression sheet, registered by eye centres"
     },
@@ -577,7 +577,7 @@
       151
      ],
      "size": [
-      140,
+      136,
       136
      ],
      "source": "A2 expression sheet, registered by eye centres"
@@ -586,11 +586,11 @@
      "file": "faces/closed.png",
      "origin": [
       395,
-      151
+      159
      ],
      "size": [
-      140,
-      135
+      138,
+      127
      ],
      "source": "A2 expression sheet, registered by eye centres"
     }
