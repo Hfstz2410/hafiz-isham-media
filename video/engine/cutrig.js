@@ -20,7 +20,7 @@
   }
 
   function create(parent, man, base, place) {
-    place = Object.assign({ x: 0, y: 0, scale: 1 }, place || {});
+    place = Object.assign({ x: 0, y: 0, scale: 1, flip: false }, place || {});
     const root = document.createElementNS(NS, "g");
     root.setAttribute("class", "cutrig " + man.character);
     parent.appendChild(root);
@@ -68,7 +68,7 @@
   function apply(rig) {
     const { state, byId, place } = rig;
     const world = {};
-    const P = [place.scale, 0, place.x, 0, place.scale, place.y];
+    const P = [place.flip ? -place.scale : place.scale, 0, place.x, 0, place.scale, place.y];   // flip: mirror to face screen-right
     const M = (id) => {
       if (world[id]) return world[id];
       const p = byId[id];

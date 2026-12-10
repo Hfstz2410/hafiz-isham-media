@@ -4,25 +4,27 @@ Each hand is cut from the ivory sheet, flattened to A4's two skin tones (base + 
 scaled so its wrist matches A4's wrist width, rotated onto A4's forearm axis and anchored at the wrist joint.
 No mirroring: right and left hands come from their own rows of A3.
 Writes hands/*.png, build/hands.json"""
-import json, os, sys
+import importlib, json, os, sys
 import cv2
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from common import bg_alpha, decontaminate, refine_alpha, premul, unpremul_u8
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CH = os.path.join(ROOT, "assets", "chars", "amir")
+CH = os.path.join(ROOT, "assets", "chars", os.environ.get("RIG_CHAR", "amir"))
 body = json.load(open(os.path.join(CH, "build", "body.json")))
 J = body["joints"]
-a3 = cv2.cvtColor(cv2.imread(os.path.join(CH, "source", "a3.png")), cv2.COLOR_BGR2RGB)
-a4 = cv2.cvtColor(cv2.imread(os.path.join(CH, "source", "a4.png")), cv2.COLOR_BGR2RGB)
+_c = os.environ.get("RIG_CHAR", "amir"); _CFG = importlib.import_module("chars." + _c) if _c != "amir" else None
+a3 = cv2.cvtColor(cv2.imread(os.path.join(CH, "source", _CFG.HAND_SHEET if _CFG else "a3.png")), cv2.COLOR_BGR2RGB)
+a4 = cv2.cvtColor(cv2.imread(os.path.join(CH, "source", _CFG.SOURCE if _CFG else "a4.png")), cv2.COLOR_BGR2RGB)
 H3, W3 = a3.shape[:2]
 BG3 = np.median(np.concatenate([a3[:8].reshape(-1, 3), a3[-8:].reshape(-1, 3)]), 0)
 AL3 = bg_alpha(a3, BG3, 6, 30); DC3 = decontaminate(a3, AL3); AL3 = refine_alpha(a3, DC3, BG3, AL3)
-cw, chh = W3 / 4, H3 / 4
+cw, chh = W3 / (_CFG.HAND_GRID[1] if _CFG else 4), H3 / (_CFG.HAND_GRID[0] if _CFG else 4)
 
 # A4 skin tones from the A4 hands (base = most common light tone, shadow = most common darker tone)
-hand4 = a4[790:930, 240:320].reshape(-1, 3).astype(int)
+_wx, _wy = J["wrist_far"]
+hand4 = a4[_wy:_wy + 130, _wx - 40:_wx + 40].reshape(-1, 3).astype(int)
 hand4 = hand4[(hand4[:, 0] > 180) & (hand4[:, 0] - hand4[:, 2] > 60)]
 lum4 = hand4.mean(1); thr4 = (np.percentile(lum4, 85) + np.percentile(lum4, 10)) / 2
 BASE = np.median(hand4[lum4 >= thr4], 0); SHADOW = np.median(hand4[lum4 < thr4], 0)
@@ -39,6 +41,7 @@ def forearm_axis(side):
 
 CELLS = {("far", "relaxed"): (0, 0), ("far", "reach"): (0, 1), ("far", "halfcurl"): (0, 2),
          ("near", "relaxed"): (2, 0), ("near", "reach"): (2, 1), ("near", "halfcurl"): (2, 2)}
+if _CFG: CELLS = _CFG.HAND_CELLS
 os.makedirs(os.path.join(CH, "hands"), exist_ok=True)
 out = {}
 def a4_hand_len(side):

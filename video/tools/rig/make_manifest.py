@@ -25,8 +25,8 @@ for p in man["parts"]:
     if p["id"] in ("hand_far", "hand_near"):
         side = p["id"].split("_")[1]
         p["variants"] = {"relaxed_a4": {"file": p["file"], "origin": p["origin"], "size": p["canvas_size"], "source": "A4 (exact)"}}
-        for g in ("relaxed", "reach", "halfcurl"):
-            h = hands[f"{side}_{g}"]
+        for key in [k for k in hands if k.startswith(side + "_")]:
+            g = key[len(side) + 1:]; h = hands[key]
             p["variants"][g] = {"file": h["file"], "origin": h["origin"], "size": size_of(h["file"]),
                                 "source": f"A3 cell {h['a3_cell']}, flattened to A4 skin tones, scale {h['scale_from_a3']}"}
         p["default_variant"] = "relaxed_a4"
@@ -45,4 +45,4 @@ json.dump(man, open(os.path.join(CH, "manifest.json"), "w"), indent=1)
 print("parts:", len(man["parts"]), "face variants:", len(faces), "hand variants:", 2 * 4)
 # browser copy: file:// pages cannot fetch JSON, so the stage loads the manifest as a script
 with open(os.path.join(CH, "manifest.js"), "w") as f:
-    f.write("window.RIG_MANIFESTS = window.RIG_MANIFESTS || {};\nwindow.RIG_MANIFESTS.amir = " + json.dumps(man) + ";\n")
+    f.write("window.RIG_MANIFESTS = window.RIG_MANIFESTS || {};\nwindow.RIG_MANIFESTS." + man["character"] + " = " + json.dumps(man) + ";\n")

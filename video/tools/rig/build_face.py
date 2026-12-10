@@ -4,14 +4,14 @@
 - face variants: neutral = A4's own features (exact); other expressions = A2 features registered to A4 by
   eye centres (similarity transform), so head scale/position never change between expressions.
 Writes parts/head.png, faces/*.png, build/face.json"""
-import json, os, sys
+import importlib, json, os, sys
 import cv2
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from common import bg_alpha, decontaminate
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CH = os.path.join(ROOT, "assets", "chars", "amir")
+CH = os.path.join(ROOT, "assets", "chars", os.environ.get("RIG_CHAR", "amir"))
 body = json.load(open(os.path.join(CH, "build", "body.json")))
 ho = body["parts"]["head"]["origin"]
 
@@ -24,8 +24,10 @@ if not os.path.exists(os.path.join(CH, "parts_raw", "head_full.png")):
 head = load_rgba(os.path.join(CH, "parts_raw", "head_full.png"))
 hH, hW = head.shape[:2]
 # model-space boxes for features (A4)
-EYE_BOX = (399, 155, 532, 232)     # brows + eyes
-MOUTH_BOX = (420, 262, 500, 296)
+_CFG = importlib.import_module("chars." + os.environ.get("RIG_CHAR", "amir")) if os.environ.get("RIG_CHAR", "amir") != "amir" else None
+EYE_BOX = _CFG.EYE_BOX if _CFG else (399, 155, 532, 232)     # brows + eyes
+MOUTH_BOX = _CFG.MOUTH_BOX if _CFG else (420, 262, 500, 296)
+NOSE_X = _CFG.NOSE_X if _CFG else (428, 464)
 
 def boxmask(shape, box, off):
     m = np.zeros(shape[:2], bool); x0, y0, x1, y1 = box
@@ -63,7 +65,7 @@ def clean_face(a, origin_model):
     for i in range(1, n):
         x, y, w, h, area = st[i]; cx, cy = cen[i][0] + origin_model[0], cen[i][1] + origin_model[1]
         mx0, my0 = x + origin_model[0], y + origin_model[1]; mx1 = mx0 + w
-        nose = 428 <= cx <= 464 and 198 <= cy <= 245 and w < 24
+        nose = NOSE_X[0] <= cx <= NOSE_X[1] and EYE_BOX[1] + 40 <= cy <= MOUTH_BOX[1] and w < 24
         sliver = area < 150 and (my0 <= EYE_BOX[1] + 2 or mx0 <= EYE_BOX[0] + 2 or mx1 >= EYE_BOX[2] - 2)
         if nose or sliver:
             a[cv2.dilate((lab == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0] = 0
@@ -91,11 +93,12 @@ e4 = eye_centres(F4, A4a, core4 & boxmask(head.shape, EYE_BOX, ho), ho)
 print("A4 eyes", [p.round(1).tolist() for p in e4])
 
 # ---------- A2 sheet ----------
-a2 = cv2.cvtColor(cv2.imread(os.path.join(CH, "source", "a2.png")), cv2.COLOR_BGR2RGB)
+a2 = cv2.cvtColor(cv2.imread(os.path.join(CH, "source", _CFG.FACE_SHEET if _CFG else "a2.png")), cv2.COLOR_BGR2RGB)
 BG2 = np.median(np.concatenate([a2[:10].reshape(-1, 3), a2[-10:].reshape(-1, 3)]), 0)
 a2s = cv2.medianBlur(a2, 3)   # kill the paper grain before splitting features
 cells = {"neutral": (0, 0), "eager": (0, 1), "tense": (0, 2), "hesitant": (1, 0), "worried": (1, 1),
          "relieved": (1, 2), "smile": (2, 0), "thinking": (2, 1), "closed": (2, 2)}
+if _CFG: cells = _CFG.CELLS
 dark2 = (a2.astype(int).sum(2) < 250)
 def cell_origin(r, c):
     sub = dark2[r * 418:(r + 1) * 418, c * 418:(c + 1) * 418]; yy, xx = np.nonzero(sub)
@@ -126,7 +129,8 @@ ring2 = np.zeros(crop0.shape[:2], bool); ring2[150:260, 60:240] = True
 c2 = crop0[ring2].astype(int); sk = (c2[:, 0] > 190) & (c2[:, 0] - c2[:, 2] > 70)
 SKIN2 = np.median(c2[sk], 0)
 print("skin A4", SKIN4, "skin A2", SKIN2)
-broad = np.zeros(crop0.shape[:2], bool); broad[100:290, 40:200] = True
+_b = _CFG.FACE_BROAD if _CFG else (100, 290, 40, 200)
+broad = np.zeros(crop0.shape[:2], bool); broad[_b[0]:_b[1], _b[2]:_b[3]] = True
 F0, a0, core0, _ = feature_layer(crop0, SKIN2, broad)
 e2 = eye_centres(F0, a0, core0 & (np.arange(crop0.shape[0])[:, None] < 230), off0)
 print("A2 eyes", [p.round(1).tolist() for p in e2])

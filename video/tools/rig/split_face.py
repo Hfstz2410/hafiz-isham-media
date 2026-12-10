@@ -13,8 +13,10 @@ from rig import CH
 fj = json.load(open(os.path.join(CH, "build", "face.json")))
 faces, rep = fj["faces"], fj["report"]
 E4 = rep["a4_eyes"]
-BROW_EYE_Y = 186      # model y: components centred above this are brows
-MOUTH_Y = 250         # model y: components centred below this are mouth
+EYE_Y = (E4[0][1] + E4[1][1]) / 2
+import importlib
+_c = os.environ.get("RIG_CHAR", "amir")
+MOUTH_Y = (importlib.import_module("chars." + _c).MOUTH_BOX[1] - 10) if _c != "amir" else 250
 
 def load(v):
     im = cv2.imread(os.path.join(CH, v["file"]), cv2.IMREAD_UNCHANGED)
@@ -27,13 +29,13 @@ for k, v in faces.items():
     owner = np.zeros(a.shape, np.uint8)  # 1 brows 2 eyes 3 mouth
     for i in range(1, n):
         cy = cen[i][1] + o[1]; w, h = st[i, 2], st[i, 3]
-        if h > 40 and st[i, 1] + o[1] < 190 and cy < MOUTH_Y:   # brow touching the lid: cut at the thinnest row
+        if h > 40 and st[i, 1] + o[1] < EYE_Y - 14 and cy < MOUTH_Y:   # brow touching the lid: cut at the thinnest row
             comp = lab == i; top = st[i, 1]
             counts = comp[top + 8:top + 30].sum(1); cut = top + 8 + int(np.argmin(counts))
             yy_ = np.arange(a.shape[0])[:, None]
             owner[comp & (yy_ < cut)] = 1; owner[comp & (yy_ >= cut)] = 2
             continue
-        brow = cy < 199 and w > 1.6 * h        # brows: wide, flat, above the eye centres (lids join the pupils)
+        brow = cy < EYE_Y - 5 and w > 1.6 * h        # brows: wide, flat, above the eye centres (lids join the pupils)
         owner[lab == i] = 1 if brow else (3 if cy > MOUTH_Y else 2)
     # faint pixels below the component threshold go to the nearest owner
     if (a > 0).any():

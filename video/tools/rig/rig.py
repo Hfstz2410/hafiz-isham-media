@@ -1,14 +1,14 @@
 """Amir rig: manifest writer + reference renderer (Python, used for Stage 3 tests; the GSAP loader in Stage 4
 reads the same manifest.json and must produce the same pixels).
 Model space = A4 pixels (1024x1536), origin top-left, y down, ground line y=1471. Angles: + = clockwise on screen."""
-import json, os, sys
+import importlib, json, os, sys
 import cv2
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from common import premul, over, unpremul_u8, rot_about, compose
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CH = os.path.join(ROOT, "assets", "chars", "amir")
+CH = os.path.join(ROOT, "assets", "chars", os.environ.get("RIG_CHAR", "amir"))
 
 # id: (parent, joint, z, (min, max) degrees, note)
 SKELETON = {
@@ -54,7 +54,7 @@ def write_manifest(extra_variants=None):
         }
         parts.append(entry)
     man = {
-        "character": "amir", "version": 1, "source": "source/a4.png (approved A4 rigging pose)",
+        "character": os.environ.get("RIG_CHAR", "amir"), "version": 1, "source": "source rigging pose (approved)",
         "model_space": {"width": body["canvas"][0], "height": body["canvas"][1], "origin": "top-left, y down",
                         "ground_y": 1471, "head_height_px": 276, "units": "A4 pixels, 1:1, no upscale"},
         "angles": "degrees, positive = clockwise on screen, relative to parent, rest pose = 0",
