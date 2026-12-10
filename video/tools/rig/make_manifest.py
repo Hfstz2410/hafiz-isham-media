@@ -41,3 +41,6 @@ man["directories"] = {"source": "approved artwork copies (A2, A3, A4)", "parts":
                       "build": "intermediate data (joints, labels, reports)", "tests": "Stage 3 approval sheets"}
 json.dump(man, open(os.path.join(CH, "manifest.json"), "w"), indent=1)
 print("parts:", len(man["parts"]), "face variants:", len(faces), "hand variants:", 2 * 4)
+# browser copy: file:// pages cannot fetch JSON, so the stage loads the manifest as a script
+with open(os.path.join(CH, "manifest.js"), "w") as f:
+    f.write("window.RIG_MANIFESTS = window.RIG_MANIFESTS || {};\nwindow.RIG_MANIFESTS.amir = " + json.dumps(man) + ";\n")

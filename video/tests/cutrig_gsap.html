@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#EDE8DC}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1300" height="1536" viewBox="0 0 1300 1536" style="display:block">
+<rect width="1300" height="1536" fill="#EDE8DC"/><g id="host"></g></svg>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../assets/chars/amir/manifest.js"></script>
+<script src="../engine/cutrig.js"></script>
+<script>
+// frame-driven: GSAP only moves numbers in rig.state; seek(t) then CutRig.applyAll()
+const rig = CutRig.create(document.getElementById("host"), window.RIG_MANIFESTS.amir, "../assets/chars/amir/", {x: 200, y: 0, scale: 1});
+const s = rig.state;
+const tl = gsap.timeline({paused: true});
+tl.set(s._var, {face: "neutral", hand_far: "relaxed_a4"}, 0);
+tl.to(s, {upperarm_far: 70, forearm_far: 18, hand_far: -12, torso: -3, head: -3, duration: 1.0, ease: "power3.out"}, 0.5);
+tl.set(s._var, {hand_far: "reach", face: "eager"}, 0.8);
+tl.to(s, {upperarm_far: 48, forearm_far: 32, hand_far: 12, torso: -1.5, head: 2, duration: 0.6, ease: "power2.inOut"}, 1.6);
+tl.set(s._var, {hand_far: "halfcurl", face: "hesitant"}, 1.9);
+tl.to({}, {duration: 0.4}, 2.2);
+window.seek = (t) => { tl.seek(t, false); CutRig.applyAll(); const o = {}; for (const [k, v] of Object.entries(s)) if (k !== "_gsap") o[k] = (k === "_var") ? Object.fromEntries(Object.entries(v).filter(e => e[0] !== "_gsap")) : v; return o; };
+tl.seek(tl.duration(), true); tl.seek(0, true); CutRig.applyAll();
+rig.ready().then(() => { window.READY = true; window.DUR = tl.duration(); });
+</script></body></html>

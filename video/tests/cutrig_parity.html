@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#EDE8DC}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1300" height="1536" viewBox="0 0 1300 1536" style="display:block">
+<rect width="1300" height="1536" fill="#EDE8DC"/><g id="host"></g></svg>
+<script src="../assets/chars/amir/manifest.js"></script>
+<script src="../engine/cutrig.js"></script>
+<script>
+const rig = CutRig.create(document.getElementById("host"), window.RIG_MANIFESTS.amir, "../assets/chars/amir/", {x: 200, y: 0, scale: 1});
+window.setPose = (pose) => { for (const k of Object.keys(rig.state)) if (k !== "_var") rig.state[k] = 0;
+  rig.state._var = Object.assign({face: "neutral"}, pose._var || {});
+  for (const [k, v] of Object.entries(pose)) if (k !== "_var") rig.state[k] = v; rig.apply(); };
+rig.ready().then(() => { window.READY = true; });
+</script></body></html>

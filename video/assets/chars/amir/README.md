@@ -35,3 +35,10 @@ python3 build_body.py && python3 build_face.py && python3 build_hands.py && pyth
 - Every visible A4 pixel belongs to exactly one part, so the rest pose rebuilds A4.
 - Hidden art is kept only where a higher layer fully covers it in the rest pose, so it stays invisible until a joint moves.
 - The shoulders, knees and wrists are ball joints: the parent owns a disc around the joint and the child's hidden cap follows it.
+
+## Stage 4: browser rig
+- `engine/cutrig.js` builds the rig from `manifest.js` (a script copy of manifest.json, because file:// pages can't fetch JSON).
+- Each part is its own z-sorted `<g>` with a computed matrix. Variants are preloaded `<image>` tags that are switched on or off.
+- In a GSAP timeline, animate `rig.state` numbers (`tl.to(rig.state, {upperarm_far: 60, ...})`) and variants (`tl.set(rig.state._var, {face: "closed"})`). Call `CutRig.applyAll()` after every seek.
+- Angles outside the limits are clamped and logged in `window.RIG_WARN`.
+- Tests: `python3 tools/rig/parity_test.py` (browser vs Python) and `tests/cutrig_gsap.html` (seek determinism).

@@ -1,0 +1,73 @@
+{
+ "rest": {
+  "max": 1,
+  "mean": 0.001,
+  "p99_9": 1.0,
+  "px_gt24": 0,
+  "edge_tolerant_max": 1,
+  "edge_tolerant_px_gt24": 0,
+  "deterministic": true,
+  "screenshot_s": 0.072
+ },
+ "reach": {
+  "max": 156,
+  "mean": 0.071,
+  "p99_9": 14.0,
+  "px_gt24": 1011,
+  "edge_tolerant_max": 51,
+  "edge_tolerant_px_gt24": 114,
+  "deterministic": true,
+  "screenshot_s": 0.05
+ },
+ "hesitate": {
+  "max": 112,
+  "mean": 0.05,
+  "p99_9": 10.0,
+  "px_gt24": 876,
+  "edge_tolerant_max": 72,
+  "edge_tolerant_px_gt24": 109,
+  "deterministic": true,
+  "screenshot_s": 0.068
+ },
+ "bent_elbow": {
+  "max": 146,
+  "mean": 0.038,
+  "p99_9": 7.0,
+  "px_gt24": 464,
+  "edge_tolerant_max": 46,
+  "edge_tolerant_px_gt24": 17,
+  "deterministic": true,
+  "screenshot_s": 0.054
+ },
+ "gesture": {
+  "max": 155,
+  "mean": 0.061,
+  "p99_9": 15.0,
+  "px_gt24": 1070,
+  "edge_tolerant_max": 49,
+  "edge_tolerant_px_gt24": 114,
+  "deterministic": true,
+  "screenshot_s": 0.054
+ },
+ "weight_shift": {
+  "max": 11,
+  "mean": 0.05,
+  "p99_9": 4.0,
+  "px_gt24": 0,
+  "edge_tolerant_max": 11,
+  "edge_tolerant_px_gt24": 0,
+  "deterministic": true,
+  "screenshot_s": 0.063
+ },
+ "blink": {
+  "max": 1,
+  "mean": 0.001,
+  "p99_9": 1.0,
+  "px_gt24": 0,
+  "edge_tolerant_max": 1,
+  "edge_tolerant_px_gt24": 0,
+  "deterministic": true,
+  "screenshot_s": 0.046
+ },
+ "rig_warnings": []
+}
