@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#EDE8DC}</style></head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="display:block">
+  <defs><filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  <rect width="1080" height="1920" fill="#EDE8DC"/>
+  <ellipse id="contact" cx="694" cy="1714" rx="235" ry="18" fill="#0E1F33" opacity="0.10" filter="url(#blur)"/>
+  <g id="host"></g>
+  <g id="debug" style="display:none"></g>
+</svg>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../assets/chars/amir/manifest.js"></script>
+<script src="../../engine/cutrig.js"></script>
+<script>
+/* Amir pilot V2: a 7 s performance, not a rig test.
+   Story (muted): notices -> considers -> starts to intervene -> hesitates -> decides not to -> withdraws -> relaxes.
+   Authoring: key poses + breakdowns per body part, each part with its own timing and ease (no global preset).
+   Face = three registered layers (brows lead, eyes, mouth last). Hand swaps happen inside wrist/arm motion and
+   go through an in-between drawing. Feet are pinned by 2-bone IK. Breathing and blinks are computed from t. */
+const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
+const PLACE = { x: 200, y: 243, scale: 1 };
+const man = window.RIG_MANIFESTS.amir, J = man.joints;
+const rig = CutRig.create(document.getElementById("host"), man, "../../assets/chars/amir/", PLACE);
+const s = rig.state, v = s._var;
+Object.assign(s, { exhale: 0, torso_dy: 0, upperarm_far_dy: 0, upperarm_near_dy: 0, brows_dy: 0 });
+
+const tl = gsap.timeline({ paused: true });
+const SET = (t, o) => tl.set(v, o, t);
+const TO = (t, d, o, ease) => tl.to(s, Object.assign({ duration: d, ease: ease || "power2.inOut" }, o), t);
+SET(0, { brows: "neutral", eyes: "neutral", mouth: "neutral", hand_far: "relaxed_a4", hand_near: "relaxed_a4" });
+
+// ---------- 0.0-0.9 OBSERVE: attention gathers (eyes first, brows lift, head follows, posture settles) ----------
+SET(0.40, { eyes: "eager" });                                   // eyes find the target
+TO(0.32, 0.45, { brows_dy: -1.5 }, "sine.inOut");               // brows lift a little
+TO(0.52, 0.55, { head: -2.0, neck: -0.8 }, "power2.out");       // head follows the eyes
+TO(0.10, 0.80, { pelvis: 0.4, _offset_x: -2 }, "sine.inOut");   // small posture adjustment
+
+// ---------- 0.9-1.7 ANTICIPATION: weight back, shoulder dips, fingers loosen (opposite of the reach) ----------
+SET(0.92, { brows: "eager" }); TO(0.92, 0.3, { brows_dy: 0 }, "sine.out");
+TO(0.95, 0.70, { _offset_x: 3, _offset_y: 0.5, pelvis: 0.8, torso: 1.4 }, "power2.inOut");   // lean away first
+TO(1.00, 0.60, { upperarm_far: -5, upperarm_far_dy: 2.0, forearm_far: 9 }, "power2.inOut"); // shoulder dips, elbow softens
+TO(1.10, 0.45, { hand_far: 9 }, "power2.out");                  // wrist cocks...
+SET(1.28, { hand_far: "relaxed" });                             // ...fingers loosen (A3 relaxed) during the turn
+TO(1.15, 0.55, { head: -3.2 }, "sine.inOut");
+SET(1.55, { mouth: "relieved" });                               // lips part: intent
+
+// ---------- 1.7-2.9 REACH: shoulder leads, torso and weight go with it, elbow then wrist complete the arc ----------
+TO(1.70, 1.00, { upperarm_far: 60, upperarm_far_dy: -3.0 }, "power2.inOut");
+TO(1.68, 1.05, { torso: -4.8, _offset_x: -5, _offset_y: 1.0, pelvis: -0.5 }, "power2.inOut"); // weight onto the front leg
+TO(1.82, 0.95, { forearm_far: 16 }, "power2.out");              // elbow follows
+TO(1.92, 0.80, { hand_far: -9 }, "power2.out");                 // wrist completes
+SET(2.05, { hand_far: "reach" });                               // opens while the wrist turns
+TO(1.78, 0.95, { head: -4.6, neck: -1.4 }, "power2.inOut");
+TO(1.80, 0.90, { upperarm_near: -6, forearm_near: 9 }, "power2.inOut");   // free arm counterbalances
+TO(1.95, 0.55, { apron_skirt: -2.0 }, "power2.out");            // apron lags the hips
+TO(2.50, 0.70, { apron_skirt: 0.6 }, "sine.inOut");
+TO(2.70, 0.30, { upperarm_far: 61.5 }, "sine.out");             // arm weight carries a touch past...
+TO(3.00, 0.35, { upperarm_far: 58 }, "sine.inOut");             // ...and settles
+
+// ---------- 2.9-4.2 HESITATION: decelerate, fingers curl, tension rises, eyes look away first ----------
+SET(2.95, { brows: "tense" }); SET(3.04, { eyes: "tense" }); SET(3.14, { mouth: "tense" });
+TO(3.00, 0.30, { hand_far: 6 }, "power2.out");                  // wrist pulls back...
+SET(3.06, { hand_far: "relaxed" });                             // ...through the in-between...
+SET(3.14, { hand_far: "halfcurl" });                            // ...to the half-curl
+TO(3.00, 0.45, { forearm_far: 26 }, "power2.out");              // elbow softens: hand comes in a little
+TO(3.05, 0.45, { upperarm_far_dy: -4.2, torso: -3.8 }, "power2.out");    // shoulder tightens, body eases back
+TO(3.35, 0.60, { apron_skirt: 0 }, "sine.inOut");
+// living hold: small wrist doubt, elbow adjustment
+TO(3.45, 0.30, { hand_far: 11 }, "sine.inOut"); TO(3.75, 0.30, { hand_far: 5 }, "sine.inOut"); TO(4.05, 0.25, { hand_far: 9 }, "sine.inOut");
+TO(3.50, 0.40, { forearm_far: 23 }, "sine.inOut"); TO(3.90, 0.35, { forearm_far: 27 }, "sine.inOut");
+SET(3.62, { eyes: "hesitant" });                                // eyes glance back (to the team)...
+SET(3.68, { brows: "hesitant" }); SET(3.78, { mouth: "hesitant" });
+TO(3.74, 0.50, { head: 1.6, neck: 0.4 }, "power2.out");         // ...head follows the eyes
+
+// ---------- 4.2-5.5 WITHDRAWAL: elbow leads, shoulder releases, wrist trails, body returns ----------
+TO(4.16, 0.60, { forearm_far: 70 }, "power2.inOut");            // elbow folds: the hand is pulled in toward the chest first
+TO(4.80, 0.62, { forearm_far: 3 }, "power2.inOut");             // then the forearm lowers
+TO(5.40, 0.30, { forearm_far: 0 }, "back.out(1.8)");            // follow-through settle
+TO(4.26, 0.62, { upperarm_far: 30 }, "power2.inOut");           // elbow drops back, shoulder follows
+TO(4.90, 0.55, { upperarm_far: 2 }, "power2.inOut");
+TO(5.45, 0.30, { upperarm_far: 0 }, "sine.out");
+TO(4.36, 0.55, { hand_far: -8 }, "power2.inOut");               // wrist trails
+TO(5.10, 0.45, { hand_far: 3 }, "power2.out"); TO(5.55, 0.30, { hand_far: 0 }, "sine.inOut");
+SET(4.46, { hand_far: "relaxed" }); SET(5.00, { hand_far: "relaxed_a4" });
+TO(4.32, 0.80, { upperarm_far_dy: 0 }, "power2.inOut");         // shoulder releases
+TO(4.40, 1.05, { torso: -1.0, _offset_x: -2, _offset_y: 1, pelvis: 0.2 }, "power2.inOut");
+TO(4.45, 0.85, { upperarm_near: 0, forearm_near: 0 }, "power2.inOut");
+TO(4.55, 0.50, { apron_skirt: 1.2 }, "power2.out"); TO(5.05, 0.60, { apron_skirt: 0 }, "sine.inOut");
+SET(4.62, { eyes: "neutral" });                                 // eyes come back first
+TO(4.70, 0.55, { head: -0.5, neck: 0 }, "power2.inOut");
+
+// ---------- 5.5-7.0 RESOLUTION: exhale, shoulders drop, face resolves, small nod, settle ----------
+SET(5.52, { brows: "relieved" }); SET(5.60, { eyes: "relieved" }); SET(5.70, { mouth: "relieved" });
+TO(5.50, 0.50, { exhale: 3.5, upperarm_far_dy: 2.0, upperarm_near_dy: 2.0, torso: 0.3 }, "power2.out");
+TO(6.00, 0.85, { exhale: 1.0, upperarm_far_dy: 0.8, upperarm_near_dy: 0.8 }, "sine.inOut");
+TO(5.82, 0.22, { head: 2.8 }, "power2.out"); TO(6.04, 0.50, { head: 0 }, "power2.inOut");   // small nod
+TO(5.60, 1.10, { _offset_x: 0, _offset_y: 0, pelvis: 0, torso: -0.3 }, "sine.inOut");     // weight back to centre
+TO(5.75, 0.45, { apron_skirt: -0.6 }, "sine.inOut"); TO(6.20, 0.60, { apron_skirt: 0 }, "sine.inOut");
+SET(6.32, { eyes: "neutral" });
+SET(6.40, { brows: "neutral" }); SET(6.48, { mouth: "smile" });
+tl.to({}, { duration: 0.01 }, 6.99);
+const DUR = 7.0;
+
+// ---------- procedural layers from t ----------
+const BLINKS = [3.42, 6.10];                          // half, closed, closed, half (4 frames)
+function blinkEyes(t) {
+  for (const b of BLINKS) { const f = Math.round((t - b) * 30); if (f >= 0 && f < 4) return f === 0 || f === 3 ? "half" : "closed"; }
+  return null;
+}
+function legsIK() {
+  const p = s.pelvis * Math.PI / 180, c = Math.cos(p), sn = Math.sin(p), [rx, ry] = J.root;
+  for (const side of ["far", "near"]) {
+    const [hx, hy] = J["hip_" + side], [kx, ky] = J["knee_" + side], [ax, ay] = J["ankle_" + side];
+    const H2 = [c * (hx - rx) - sn * (hy - ry) + rx + s._offset_x, sn * (hx - rx) + c * (hy - ry) + ry + s._offset_y];
+    const L1 = Math.hypot(kx - hx, ky - hy), L2 = Math.hypot(ax - kx, ay - ky);
+    const dvx = ax - H2[0], dvy = ay - H2[1], dist = Math.min(Math.hypot(dvx, dvy), L1 + L2 - 1e-3);
+    const a = Math.acos((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist)), base = Math.atan2(dvy, dvx);
+    const k1 = [H2[0] + L1 * Math.cos(base + a), H2[1] + L1 * Math.sin(base + a)];
+    const k2 = [H2[0] + L1 * Math.cos(base - a), H2[1] + L1 * Math.sin(base - a)];
+    const K2 = k1[0] < k2[0] ? k1 : k2;
+    const ang = (x, y) => Math.atan2(y, x) * 180 / Math.PI;
+    const thighW = ang(K2[0] - H2[0], K2[1] - H2[1]) - ang(kx - hx, ky - hy);
+    const shinW = ang(ax - K2[0], ay - K2[1]) - ang(ax - kx, ay - ky);
+    s["thigh_" + side] = thighW - s.pelvis; s["shin_" + side] = shinW - thighW; s["foot_" + side] = -shinW;
+  }
+}
+function render(t) {
+  tl.seek(Math.min(t, tl.duration()), false);
+  const keep = { torso_dy: s.torso_dy, head: s.head, eyes: v.eyes };
+  const br = 1 - Math.cos(2 * Math.PI * (t + 0.6) / 3.3);           // breathing, ~3.3 s cycle
+  s.torso_dy = keep.torso_dy - 1.1 * br + s.exhale;
+  s.head = keep.head + 0.3 * Math.sin(2 * Math.PI * t / 2.7);       // tiny idle drift so holds never freeze
+  legsIK();
+  const bl = blinkEyes(t); if (bl) v.eyes = bl;
+  rig.apply();
+  s.torso_dy = keep.torso_dy; s.head = keep.head; v.eyes = keep.eyes;
+  if (DEBUG) drawDebug(t, bl);
+}
+
+// ---------- debug overlay ----------
+const NS = "http://www.w3.org/2000/svg", dbg = document.getElementById("debug");
+const W_ = (id, x, y) => { const m = rig.world[id]; return [m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5]]; };
+const REST_ANK = {};
+let TRAIL = [];
+function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); dbg.appendChild(e); return e; }
+function drawDebug(t, bl) {
+  dbg.style.display = ""; dbg.innerHTML = "";
+  const n = Math.round(t * 30);
+  el("line", { x1: 120, y1: 1714, x2: 1000, y2: 1714, stroke: "#4A5868", "stroke-width": 2, "stroke-dasharray": "8 8" });   // ground
+  el("polyline", { points: TRAIL.slice(0, n + 1).map(p => p.join(",")).join(" "), fill: "none", stroke: "#C83C3C", "stroke-width": 3, "stroke-dasharray": "2 6", "stroke-linecap": "round" });
+  const sF = W_("upperarm_far", ...J.shoulder_far), sN = W_("upperarm_near", ...J.shoulder_near);
+  el("line", { x1: sF[0], y1: sF[1], x2: sN[0], y2: sN[1], stroke: "#2B6CB0", "stroke-width": 3 });                       // shoulder line
+  const hF = W_("thigh_far", ...J.hip_far), hN = W_("thigh_near", ...J.hip_near);
+  el("line", { x1: hF[0], y1: hF[1], x2: hN[0], y2: hN[1], stroke: "#2F855A", "stroke-width": 3 });                       // pelvis line
+  for (const side of ["far", "near"]) {                                                                                   // foot contact
+    const a = W_("foot_" + side, ...J["ankle_" + side]), r = REST_ANK[side];
+    const slide = Math.hypot(a[0] - r[0], a[1] - r[1]);
+    el("circle", { cx: a[0], cy: a[1], r: 11, fill: "none", stroke: slide < 0.5 ? "#2F855A" : "#C83C3C", "stroke-width": 3 });
+  }
+  for (const p of man.parts) {
+    if (["brows", "eyes", "mouth"].includes(p.id)) continue;
+    const [x, y] = W_(p.id, ...p.pivot_model);
+    el("circle", { cx: x, cy: y, r: 6, fill: "#F2B134", stroke: "#0E1F33", "stroke-width": 2 });
+  }
+  const tx = el("text", { x: 50, y: 110, "font-family": "monospace", "font-size": 30, fill: "#0E1F33" });
+  tx.textContent = `frame ${String(n).padStart(3, "0")}  t ${t.toFixed(2)}s`;
+  const t2 = el("text", { x: 50, y: 150, "font-family": "monospace", "font-size": 26, fill: "#0E1F33" });
+  t2.textContent = `brows ${v.brows}  eyes ${bl || v.eyes}  mouth ${v.mouth}  hand ${v.hand_far}`;
+  const t3 = el("text", { x: 50, y: 186, "font-family": "monospace", "font-size": 22, fill: "#4A5868" });
+  t3.textContent = "red dots = wrist path · blue = shoulders · green = pelvis · rings = foot contact (green = planted)";
+}
+// prime timeline states, record rest ankles, precompute the wrist path
+tl.seek(tl.duration(), true); tl.seek(0, true);
+rig.apply();
+for (const side of ["far", "near"]) REST_ANK[side] = W_("foot_" + side, ...J["ankle_" + side]);
+for (let i = 0; i <= DUR * 30; i++) { render(i / 30); TRAIL.push(W_("hand_far", ...J.wrist_far)); }
+render(0);
+window.seekFrame = (i) => { render(i / 30); const out = {}; for (const side of ["far", "near"]) { const a = W_("foot_" + side, ...J["ankle_" + side]); out[side] = Math.hypot(a[0] - REST_ANK[side][0], a[1] - REST_ANK[side][1]); } return out; };
+window.FRAMES = Math.round(DUR * 30);
+rig.ready().then(() => { window.READY = true; });
+</script></body></html>

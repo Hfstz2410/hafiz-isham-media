@@ -22,7 +22,9 @@ SKELETON = {
     "torso":         ("pelvis",        "waist",         40, (-6, 6),    ""),
     "neck":          ("torso",         "neck_base",     35, (-6, 6),    ""),
     "head":          ("neck",          "head",          45, (-10, 10),  "face features are a child slot"),
-    "face":          ("head",          "head",          46, (0, 0),     "swappable eyes+brows+mouth layer"),
+    "brows":         ("head",          "head",          47, (0, 0),     "swappable brows (slide with brows_dy)"),
+    "eyes":          ("head",          "head",          46, (0, 0),     "swappable eyes incl. half-closed lids"),
+    "mouth":         ("head",          "head",          48, (0, 0),     "swappable mouth"),
     "apron_skirt":   ("pelvis",        "waist",         50, (-4, 4),    "secondary motion"),
     "upperarm_far":  ("torso",         "shoulder_far",  43, (-8, 72),  "reach forward = positive"),
     "forearm_far":   ("upperarm_far",  "elbow_far",     41, (-5, 115),  "elbow flex = positive"),
@@ -81,7 +83,7 @@ def world_mats(man, pose):
         p = byid[pid]
         ang = pose.get(pid, 0.0)
         lo, hi = p["limits"]
-        if not (lo - 1e-6 <= ang <= hi + 1e-6) and p["id"] != "face":
+        if not (lo - 1e-6 <= ang <= hi + 1e-6):
             raise ValueError(f"{pid} angle {ang} outside limits {lo}..{hi}")
         R = rot_about(*p["pivot_model"], ang)
         tx, ty = pose.get(pid + "_dx", 0.0), pose.get(pid + "_dy", 0.0)
@@ -98,7 +100,9 @@ def world_mats(man, pose):
 def render(man, pose=None, size=(1024, 1536), shift=(0, 0), scale=1.0, hide=(), only=None):
     """Returns premultiplied float RGBA. pose: {part: deg, '_var': {part: variant}, '_offset': (dx,dy)}"""
     pose = pose or {}
-    var = pose.get("_var", {})
+    var = dict(pose.get("_var", {}))
+    if "face" in var:   # convenience: one expression for all three face layers (explicit layer values win)
+        for k in ("brows", "eyes", "mouth"): var.setdefault(k, var["face"])
     mats = world_mats(man, pose)
     W, H = size
     canvas = np.zeros((H, W, 4), np.float32)

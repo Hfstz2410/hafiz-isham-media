@@ -9,16 +9,18 @@ def size_of(path):
     im = cv2.imread(os.path.join(CH, path), cv2.IMREAD_UNCHANGED); return [im.shape[1], im.shape[0]]
 
 faces = json.load(open(os.path.join(CH, "build", "face.json")))["faces"]
+FL = json.load(open(os.path.join(CH, "build", "face_layers.json")))
 hands = json.load(open(os.path.join(CH, "build", "hands.json")))["hands"]
 body = json.load(open(os.path.join(CH, "build", "body.json")))
-extra = {"__parts__": {"face": {"origin": faces["neutral"]["origin"], "size": size_of(faces["neutral"]["file"])}}}
+extra = {"__parts__": {L: {"origin": FL[L]["neutral"]["origin"], "size": FL[L]["neutral"]["size"]} for L in ("brows", "eyes", "mouth")}}
 man = write_manifest(extra)
 for p in man["parts"]:
-    if p["id"] == "face":
-        p["file"] = faces["neutral"]["file"]
-        p["variants"] = {k: {"file": v["file"], "origin": v["origin"], "size": size_of(v["file"]),
-                             "source": "A4 (exact)" if k == "neutral_a4" else "A2 expression sheet, registered by eye centres"}
-                         for k, v in faces.items()}
+    if p["id"] in ("brows", "eyes", "mouth"):
+        L = p["id"]; p["file"] = FL[L]["neutral"]["file"]; p["origin"] = FL[L]["neutral"]["origin"]; p["canvas_size"] = FL[L]["neutral"]["size"]
+        p["pivot_local"] = [p["pivot_model"][0] - p["origin"][0], p["pivot_model"][1] - p["origin"][1]]
+        p["variants"] = {k: {"file": v["file"], "origin": v["origin"], "size": v["size"],
+                             "source": ("A4 (exact)" if k == "neutral_a4" else "synthesised half-closed lids from A2 open + closed eyes" if k == "half"
+                                        else "A2 expression sheet, registered by eye centres")} for k, v in FL[L].items()}
         p["default_variant"] = "neutral"
     if p["id"] in ("hand_far", "hand_near"):
         side = p["id"].split("_")[1]

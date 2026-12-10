@@ -441,10 +441,167 @@
    "default_variant": null
   },
   {
-   "id": "face",
+   "id": "brows",
    "parent": "head",
    "view": "q3_left",
-   "file": "faces/neutral.png",
+   "file": "faces/brows_neutral.png",
+   "original_size": [
+    138,
+    131
+   ],
+   "canvas_size": [
+    138,
+    131
+   ],
+   "origin": [
+    395,
+    157
+   ],
+   "pivot_model": [
+    503,
+    318
+   ],
+   "pivot_local": [
+    108,
+    161
+   ],
+   "joint": "head",
+   "rot": 0,
+   "z": 47,
+   "limits": [
+    0,
+    0
+   ],
+   "note": "swappable brows (slide with brows_dy)",
+   "variants": {
+    "neutral_a4": {
+     "file": "faces/brows_neutral_a4.png",
+     "origin": [
+      396,
+      152
+     ],
+     "size": [
+      127,
+      136
+     ],
+     "source": "A4 (exact)"
+    },
+    "neutral": {
+     "file": "faces/brows_neutral.png",
+     "origin": [
+      395,
+      157
+     ],
+     "size": [
+      138,
+      131
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "eager": {
+     "file": "faces/brows_eager.png",
+     "origin": [
+      395,
+      151
+     ],
+     "size": [
+      140,
+      144
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "tense": {
+     "file": "faces/brows_tense.png",
+     "origin": [
+      395,
+      158
+     ],
+     "size": [
+      140,
+      128
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "hesitant": {
+     "file": "faces/brows_hesitant.png",
+     "origin": [
+      395,
+      151
+     ],
+     "size": [
+      130,
+      135
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "worried": {
+     "file": "faces/brows_worried.png",
+     "origin": [
+      395,
+      157
+     ],
+     "size": [
+      138,
+      131
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "relieved": {
+     "file": "faces/brows_relieved.png",
+     "origin": [
+      395,
+      156
+     ],
+     "size": [
+      138,
+      139
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "smile": {
+     "file": "faces/brows_smile.png",
+     "origin": [
+      395,
+      158
+     ],
+     "size": [
+      136,
+      131
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "thinking": {
+     "file": "faces/brows_thinking.png",
+     "origin": [
+      395,
+      151
+     ],
+     "size": [
+      136,
+      136
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "closed": {
+     "file": "faces/brows_closed.png",
+     "origin": [
+      395,
+      159
+     ],
+     "size": [
+      138,
+      127
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    }
+   },
+   "default_variant": "neutral"
+  },
+  {
+   "id": "eyes",
+   "parent": "head",
+   "view": "q3_left",
+   "file": "faces/eyes_neutral.png",
    "original_size": [
     138,
     131
@@ -472,10 +629,10 @@
     0,
     0
    ],
-   "note": "swappable eyes+brows+mouth layer",
+   "note": "swappable eyes incl. half-closed lids",
    "variants": {
     "neutral_a4": {
-     "file": "faces/neutral_a4.png",
+     "file": "faces/eyes_neutral_a4.png",
      "origin": [
       396,
       152
@@ -487,7 +644,7 @@
      "source": "A4 (exact)"
     },
     "neutral": {
-     "file": "faces/neutral.png",
+     "file": "faces/eyes_neutral.png",
      "origin": [
       395,
       157
@@ -499,7 +656,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "eager": {
-     "file": "faces/eager.png",
+     "file": "faces/eyes_eager.png",
      "origin": [
       395,
       151
@@ -511,7 +668,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "tense": {
-     "file": "faces/tense.png",
+     "file": "faces/eyes_tense.png",
      "origin": [
       395,
       158
@@ -523,7 +680,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "hesitant": {
-     "file": "faces/hesitant.png",
+     "file": "faces/eyes_hesitant.png",
      "origin": [
       395,
       151
@@ -535,7 +692,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "worried": {
-     "file": "faces/worried.png",
+     "file": "faces/eyes_worried.png",
      "origin": [
       395,
       157
@@ -547,7 +704,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "relieved": {
-     "file": "faces/relieved.png",
+     "file": "faces/eyes_relieved.png",
      "origin": [
       395,
       156
@@ -559,7 +716,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "smile": {
-     "file": "faces/smile.png",
+     "file": "faces/eyes_smile.png",
      "origin": [
       395,
       158
@@ -571,7 +728,7 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "thinking": {
-     "file": "faces/thinking.png",
+     "file": "faces/eyes_thinking.png",
      "origin": [
       395,
       151
@@ -583,7 +740,176 @@
      "source": "A2 expression sheet, registered by eye centres"
     },
     "closed": {
-     "file": "faces/closed.png",
+     "file": "faces/eyes_closed.png",
+     "origin": [
+      395,
+      159
+     ],
+     "size": [
+      138,
+      127
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "half": {
+     "file": "faces/eyes_half.png",
+     "origin": [
+      395,
+      157
+     ],
+     "size": [
+      138,
+      131
+     ],
+     "source": "synthesised half-closed lids from A2 open + closed eyes"
+    }
+   },
+   "default_variant": "neutral"
+  },
+  {
+   "id": "mouth",
+   "parent": "head",
+   "view": "q3_left",
+   "file": "faces/mouth_neutral.png",
+   "original_size": [
+    138,
+    131
+   ],
+   "canvas_size": [
+    138,
+    131
+   ],
+   "origin": [
+    395,
+    157
+   ],
+   "pivot_model": [
+    503,
+    318
+   ],
+   "pivot_local": [
+    108,
+    161
+   ],
+   "joint": "head",
+   "rot": 0,
+   "z": 48,
+   "limits": [
+    0,
+    0
+   ],
+   "note": "swappable mouth",
+   "variants": {
+    "neutral_a4": {
+     "file": "faces/mouth_neutral_a4.png",
+     "origin": [
+      396,
+      152
+     ],
+     "size": [
+      127,
+      136
+     ],
+     "source": "A4 (exact)"
+    },
+    "neutral": {
+     "file": "faces/mouth_neutral.png",
+     "origin": [
+      395,
+      157
+     ],
+     "size": [
+      138,
+      131
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "eager": {
+     "file": "faces/mouth_eager.png",
+     "origin": [
+      395,
+      151
+     ],
+     "size": [
+      140,
+      144
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "tense": {
+     "file": "faces/mouth_tense.png",
+     "origin": [
+      395,
+      158
+     ],
+     "size": [
+      140,
+      128
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "hesitant": {
+     "file": "faces/mouth_hesitant.png",
+     "origin": [
+      395,
+      151
+     ],
+     "size": [
+      130,
+      135
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "worried": {
+     "file": "faces/mouth_worried.png",
+     "origin": [
+      395,
+      157
+     ],
+     "size": [
+      138,
+      131
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "relieved": {
+     "file": "faces/mouth_relieved.png",
+     "origin": [
+      395,
+      156
+     ],
+     "size": [
+      138,
+      139
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "smile": {
+     "file": "faces/mouth_smile.png",
+     "origin": [
+      395,
+      158
+     ],
+     "size": [
+      136,
+      131
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "thinking": {
+     "file": "faces/mouth_thinking.png",
+     "origin": [
+      395,
+      151
+     ],
+     "size": [
+      136,
+      136
+     ],
+     "source": "A2 expression sheet, registered by eye centres"
+    },
+    "closed": {
+     "file": "faces/mouth_closed.png",
      "origin": [
       395,
       159

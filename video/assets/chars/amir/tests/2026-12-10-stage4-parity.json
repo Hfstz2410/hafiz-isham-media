@@ -7,7 +7,7 @@
   "edge_tolerant_max": 1,
   "edge_tolerant_px_gt24": 0,
   "deterministic": true,
-  "screenshot_s": 0.072
+  "screenshot_s": 0.081
  },
  "reach": {
   "max": 156,
@@ -17,7 +17,7 @@
   "edge_tolerant_max": 51,
   "edge_tolerant_px_gt24": 114,
   "deterministic": true,
-  "screenshot_s": 0.05
+  "screenshot_s": 0.069
  },
  "hesitate": {
   "max": 112,
@@ -27,7 +27,7 @@
   "edge_tolerant_max": 72,
   "edge_tolerant_px_gt24": 109,
   "deterministic": true,
-  "screenshot_s": 0.068
+  "screenshot_s": 0.062
  },
  "bent_elbow": {
   "max": 146,
@@ -37,7 +37,7 @@
   "edge_tolerant_max": 46,
   "edge_tolerant_px_gt24": 17,
   "deterministic": true,
-  "screenshot_s": 0.054
+  "screenshot_s": 0.06
  },
  "gesture": {
   "max": 155,
@@ -47,11 +47,11 @@
   "edge_tolerant_max": 49,
   "edge_tolerant_px_gt24": 114,
   "deterministic": true,
-  "screenshot_s": 0.054
+  "screenshot_s": 0.063
  },
  "weight_shift": {
   "max": 11,
-  "mean": 0.05,
+  "mean": 0.049,
   "p99_9": 4.0,
   "px_gt24": 0,
   "edge_tolerant_max": 11,
@@ -67,7 +67,7 @@
   "edge_tolerant_max": 1,
   "edge_tolerant_px_gt24": 0,
   "deterministic": true,
-  "screenshot_s": 0.046
+  "screenshot_s": 0.047
  },
  "rig_warnings": []
 }

@@ -74,7 +74,7 @@
       const p = byId[id];
       let ang = +state[id] || 0;
       const [lo, hi] = p.limits;
-      if (p.id !== "face" && (ang < lo - 1e-6 || ang > hi + 1e-6)) {
+      if (ang < lo - 1e-6 || ang > hi + 1e-6) {
         warnings.push(`${rig.man.character}.${id} ${ang.toFixed(2)} outside ${lo}..${hi} (clamped)`);
         ang = Math.min(hi, Math.max(lo, ang));
       }
@@ -91,7 +91,8 @@
     for (const id of Object.keys(byId)) {
       const p = byId[id], m = M(id);
       p._g.setAttribute("transform", `matrix(${m[0]} ${m[3]} ${m[1]} ${m[4]} ${m[2]} ${m[5]})`);
-      const v = state._var[id];
+      let v = state._var[id];
+      if (!v && (id === "brows" || id === "eyes" || id === "mouth")) v = state._var.face;   // one expression for all three
       if (v && !(p.variants || {})[v]) warnings.push(`${rig.man.character}.${id} has no variant "${v}"`);
       const want = (v && p._imgs[v]) ? v : "__default";   // variants that reuse the default file share its image
       if (p._shown !== want) {
