@@ -45,12 +45,25 @@ far_arm, near_arm = cfg.arms(X, Y)
 far_arm &= (Y >= J["shoulder_far"][1] + 10) | ball("shoulder_far")
 near_arm &= (Y >= J["shoulder_near"][1] + 10) | ball("shoulder_near")
 light = cfg.apron(R, G, B) if hasattr(cfg, "apron") else ((R > 175) & (G > 160) & (B > 130) & ~skin)
-take("upperarm_far", far_arm & ~skin & ~light)
-take("upperarm_near", near_arm & ~skin & ~light)
-take("hand_far", far_arm & (skin | (Y >= cfg.CUFF_Y)) & (Y >= J["wrist_far"][1]))
-take("forearm_far", far_arm & (skin | (Y >= cfg.CUFF_Y)))
-take("hand_near", near_arm & (skin | (Y >= cfg.CUFF_Y)) & (Y >= J["wrist_near"][1]))
-take("forearm_near", near_arm & (skin | (Y >= cfg.CUFF_Y)))
+if getattr(cfg, "SKIN_ELBOW", False):
+    # short sleeves: split the arm geometrically; the upper arm owns a ball around the elbow (like the knees)
+    for sd, arm in (("far", far_arm), ("near", near_arm)):
+        sx, sy = J[f"shoulder_{sd}"]; ex, ey = J[f"elbow_{sd}"]; wx, wy = J[f"wrist_{sd}"]
+        dx, dy = wx - sx, wy - sy; n = np.hypot(dx, dy); dx, dy = dx / n, dy / n
+        ux, uy = wx - ex, wy - ey; n2 = np.hypot(ux, uy); ux, uy = ux / n2, uy / n2
+        before_elbow = ((X - ex) * dx + (Y - ey) * dy) < 0
+        eball = (X - ex) ** 2 + (Y - ey) ** 2 <= cfg.RE ** 2
+        before_wrist = ((X - wx) * ux + (Y - wy) * uy) < 0
+        take(f"upperarm_{sd}", arm & ~light & (before_elbow | eball))
+        take(f"hand_{sd}", arm & ~before_wrist)
+        take(f"forearm_{sd}", arm)
+else:
+    take("upperarm_far", far_arm & ~skin & ~light)
+    take("upperarm_near", near_arm & ~skin & ~light)
+    take("hand_far", far_arm & (skin | (Y >= cfg.CUFF_Y)) & (Y >= J["wrist_far"][1]))
+    take("forearm_far", far_arm & (skin | (Y >= cfg.CUFF_Y)))
+    take("hand_near", near_arm & (skin | (Y >= cfg.CUFF_Y)) & (Y >= J["wrist_near"][1]))
+    take("forearm_near", near_arm & (skin | (Y >= cfg.CUFF_Y)))
 take("torso", Y < cfg.TORSO_CUT)
 shoe = cfg.shoe(Y, LUM)
 take("foot_far", shoe & (X < cfg.LEG_X)); take("foot_near", shoe & (X >= cfg.LEG_X))
