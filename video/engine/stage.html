@@ -72,10 +72,15 @@ window.addEventListener("DOMContentLoaded", async () => {
       const build = window.EPISODE[cue.id];
       if (!build) continue;
       const layer = Rig.g(world, "sc-" + cue.id);
-      tl.set(layer, { autoAlpha: 0 }, 0); tl.set(layer, { autoAlpha: 1 }, cue.start); tl.set(layer, { autoAlpha: 0 }, cue.end);
+      layer.style.visibility = "hidden";   // hidden until the timeline says otherwise (no frame-0 leaks)
+      if (cue.start > 0) tl.set(layer, { autoAlpha: 0 }, 0);
+      tl.set(layer, { autoAlpha: 1 }, cue.start); tl.set(layer, { autoAlpha: 0 }, cue.end);
       build(layer, cue, tl);
     }
     tl.to({}, { duration: CUES.duration }, 0);
+    // A paused timeline seeked from 0 to 0 renders nothing, so zero-time sets never apply. Render the end
+    // state once, then return to 0 with events suppressed: every set/tween now has a recorded start state.
+    tl.seek(CUES.duration, true); tl.seek(0, true);
     window.TL = tl; window.READY = true;
   };
   document.body.appendChild(s);
