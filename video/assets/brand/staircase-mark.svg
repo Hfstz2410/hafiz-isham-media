@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -70 160 140">
+  <!-- Original staircase mark: the 3 blocks + gold dot from the Vol. 1 cover (same geometry and colours) -->
+  <rect x="-78" y="34" width="156" height="34" rx="3" fill="#4A5868"/><rect x="-78" y="34" width="156" height="5" fill="#64748a"/>
+  <rect x="-58" y="0" width="116" height="34" rx="3" fill="#56667b"/><rect x="-58" y="0" width="116" height="5" fill="#73849b"/>
+  <rect x="-38" y="-34" width="76" height="34" rx="3" fill="#6a7b92"/><rect x="-38" y="-34" width="76" height="5" fill="#8a9bb2"/>
+  <circle cx="0" cy="-54" r="13" fill="#F2B134"/><circle cx="-4" cy="-58" r="4" fill="#ffd98a"/>
+</svg>
