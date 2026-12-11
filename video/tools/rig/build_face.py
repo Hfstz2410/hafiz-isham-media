@@ -49,7 +49,13 @@ def feature_layer(rgb, skin, region, core_t=45.0):
 
 # ---------- A4: master head, features ----------
 H4 = head[..., :3]
-region4 = (boxmask(head.shape, EYE_BOX, ho) | boxmask(head.shape, MOUTH_BOX, ho)) & (head[..., 3] == 255)
+FACEM = head[..., 3] == 255
+if _CFG and getattr(_CFG, "FACE_EXCLUDE_GREY", False):
+    h = H4.astype(int); sat = h.max(2) - h.min(2)
+    hair = (sat < 28) & (h.mean(2) > 120)
+    hair = cv2.morphologyEx(hair.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(bool)
+    FACEM &= ~cv2.dilate(hair.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+region4 = (boxmask(head.shape, EYE_BOX, ho) | boxmask(head.shape, MOUTH_BOX, ho)) & FACEM
 ring = cv2.dilate(region4.astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool) & ~region4 & (head[..., 3] == 255)
 cand = H4[ring].astype(int); skin_mask = (cand[:, 0] > 200) & (cand[:, 0] - cand[:, 2] > 80)
 SKIN4 = np.median(cand[skin_mask], 0)
@@ -74,7 +80,7 @@ def clean_face(a, origin_model):
 def save_face(name, F, a, origin_model):
     a = clean_face(a.copy(), origin_model)
     out = np.dstack([np.clip(F, 0, 255).astype(np.uint8), np.clip(a * 255 + .5, 0, 255).astype(np.uint8)])
-    ys, xs = np.nonzero(out[..., 3]); x0, y0, x1, y1 = xs.min() - 3, ys.min() - 3, xs.max() + 4, ys.max() + 4
+    ys, xs = np.nonzero(out[..., 3]); x0, y0, x1, y1 = max(0, xs.min() - 3), max(0, ys.min() - 3), xs.max() + 4, ys.max() + 4
     cv2.imwrite(os.path.join(CH, "faces", name + ".png"), cv2.cvtColor(out[y0:y1, x0:x1], cv2.COLOR_RGBA2BGRA))
     return {"file": f"faces/{name}.png", "origin": [int(origin_model[0] + x0), int(origin_model[1] + y0)]}
 
@@ -100,6 +106,8 @@ cells = {"neutral": (0, 0), "eager": (0, 1), "tense": (0, 2), "hesitant": (1, 0)
          "relieved": (1, 2), "smile": (2, 0), "thinking": (2, 1), "closed": (2, 2)}
 if _CFG: cells = _CFG.CELLS
 dark2 = (a2.astype(int).sum(2) < 250)
+if _CFG and getattr(_CFG, "REG_SILHOUETTE", False):   # light hair: register cells on the whole head silhouette
+    dark2 = np.abs(a2.astype(int) - BG2.astype(int)).sum(2) > 40
 def cell_origin(r, c):
     sub = dark2[r * 418:(r + 1) * 418, c * 418:(c + 1) * 418]; yy, xx = np.nonzero(sub)
     return np.array([c * 418 + xx.min(), r * 418 + yy.min()], float)
@@ -164,7 +172,7 @@ for k in cells:
     M = (T2 @ S3 @ T1)[:2]
     prem = np.dstack([F * a[..., None], a]).astype(np.float32)
     w = cv2.warpAffine(prem, M, (hW, hH), flags=cv2.INTER_LINEAR)
-    aw = w[..., 3]; Fw = np.where(aw[..., None] > 1e-4, w[..., :3] / np.maximum(aw[..., None], 1e-4), 0)
+    aw = w[..., 3] * FACEM; Fw = np.where(aw[..., None] > 1e-4, w[..., :3] / np.maximum(aw[..., None], 1e-4), 0)
     name = k
     faces[name] = save_face(name, Fw, aw, ho)
     ec = eye_centres(Fw, aw, (aw > 0.9) & boxmask(head.shape, EYE_BOX, ho), ho) if k not in ("closed",) else []

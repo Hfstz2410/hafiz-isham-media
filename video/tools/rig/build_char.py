@@ -21,9 +21,21 @@ BG = np.median(np.concatenate([img[:20].reshape(-1, 3), img[-20:].reshape(-1, 3)
 AL = bg_alpha(img, BG)
 _n, _lab = cv2.connectedComponents((AL < 0.999).astype(np.uint8), connectivity=4)
 _outside = np.isin(_lab, np.unique(np.concatenate([_lab[0], _lab[-1], _lab[:, 0], _lab[:, -1]])))
-AL[(AL < 0.999) & ~_outside] = 1.0
+_sizes = np.bincount(_lab.ravel())
+_small = _sizes[_lab] < 300          # only small enclosed specks are filled; big enclosed holes (a lens over the backdrop) stay clear
+AL[(AL < 0.999) & ~_outside & _small] = 1.0
 DC = decontaminate(img, AL)
 AL = refine_alpha(img, DC, BG, AL)
+# flat backdrop (std < 1): anything clearly off the backdrop is solid; only a 1 px rim stays soft
+# (protects light-grey hair that sits close to the grey backdrop colour)
+_d = np.sqrt(((img.astype(np.float32) - np.float32(BG)) ** 2).sum(2))
+_inner = cv2.erode((_d > 9).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+_n2, _lab2 = cv2.connectedComponents((_d <= 9).astype(np.uint8), connectivity=4)
+_bgcomp = np.bincount(_lab2.ravel()) >= 300; _bgcomp[0] = False
+_inner &= ~cv2.dilate(_bgcomp[_lab2].astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+_fill = np.zeros((H + 2, img.shape[1] + 2), np.uint8)
+AL[_inner] = 1.0
+DC[_inner] = img[_inner]
 R, G, B = [DC[..., i].astype(int) for i in range(3)]
 LUM = DC.mean(2)
 Y, X = np.mgrid[0:H, 0:W]
@@ -39,7 +51,7 @@ def take(nm, m):
 RS = cfg.RS
 def ball(j): return (X - J[j][0]) ** 2 + (Y - J[j][1]) ** 2 <= RS * RS
 
-take("head", (Y < cfg.jaw(X.astype(float))) & ~cloth & (Y < cfg.HEAD_MAX_Y))
+take("head", (Y < cfg.jaw(X.astype(float))) & ~(cloth & (Y >= getattr(cfg, "HEAD_CLOTH_FROM_Y", 0))) & (Y < cfg.HEAD_MAX_Y))
 take("neck", skin & (Y < cfg.NECK_CUT) & (X >= cfg.NECK_X[0]) & (X <= cfg.NECK_X[1]))
 far_arm, near_arm = cfg.arms(X, Y)
 far_arm &= (Y >= J["shoulder_far"][1] + 10) | ball("shoulder_far")
@@ -47,6 +59,8 @@ near_arm &= (Y >= J["shoulder_near"][1] + 10) | ball("shoulder_near")
 light = cfg.apron(R, G, B) if hasattr(cfg, "apron") else ((R > 175) & (G > 160) & (B > 130) & ~skin)
 if getattr(cfg, "SKIN_ELBOW", False):
     # short sleeves: split the arm geometrically; the upper arm owns a ball around the elbow (like the knees)
+    if getattr(cfg, "ARM_EXCLUDE_CLOTH", False):        # vest edges / trousers never travel with the arm
+        far_arm &= ~cloth & ~dark; near_arm &= ~cloth & ~dark
     for sd, arm in (("far", far_arm), ("near", near_arm)):
         sx, sy = J[f"shoulder_{sd}"]; ex, ey = J[f"elbow_{sd}"]; wx, wy = J[f"wrist_{sd}"]
         dx, dy = wx - sx, wy - sy; n = np.hypot(dx, dy); dx, dy = dx / n, dy / n
@@ -110,20 +124,21 @@ def add_copy(nm, mask):
 def disc(c, r): return (X - c[0]) ** 2 + (Y - c[1]) ** 2 <= r * r
 def poly(pts):
     m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.int32(pts)], 1); return m.astype(bool)
-C = dict(CLOTH=median_col("torso", cloth), SKIN=median_col("forearm_far", skin), NECK=median_col("neck"),
+C = dict(CLOTH=median_col("torso", cloth), SKIN=median_col("forearm_far"), HANDSKIN=median_col("hand_far", skin), NECK=median_col("neck"),
          TROU=median_col("thigh_far"), SHOE=median_col("foot_far"))
 # shared hidden art (same rules as Amir)
 add_paint("upperarm_far", disc(J["shoulder_far"], RS), C["CLOTH"]); add_paint("upperarm_near", disc(J["shoulder_near"], RS), C["CLOTH"])
 add_paint("torso", disc(J["shoulder_far"], 40), C["CLOTH"]); add_paint("torso", disc(J["shoulder_near"], 40), C["CLOTH"])
 for sd in ("far", "near"):
     add_paint(f"forearm_{sd}", disc(J[f"elbow_{sd}"], cfg.ELBOW_R), C["SKIN"])
-    add_paint(f"forearm_{sd}", disc(J[f"wrist_{sd}"], cfg.WRIST_R), C["SKIN"])
+    add_paint(f"forearm_{sd}", disc(J[f"wrist_{sd}"], cfg.WRIST_R), C["HANDSKIN"])
     add_copy(f"hand_{sd}", (L == f"forearm_{sd}") & (Y >= J[f"wrist_{sd}"][1] - 8))
     add_paint(f"shin_{sd}", disc(J[f"knee_{sd}"], RK + 4), C["TROU"])
 ext = np.zeros((H, W, 3), np.uint8)
 for y in range(cfg.TORSO_CUT, cfg.TORSO_CUT + 50): ext[y] = DC[cfg.TORSO_CUT - 4]
 m = (Y >= cfg.TORSO_CUT) & (Y < cfg.TORSO_CUT + 50) & (X >= cfg.TORSO_EXT_X[0]) & (X <= cfg.TORSO_EXT_X[1]) & SOLID_IN
 paint["torso"] = (paint["torso"][0] | m, np.where(m[..., None], ext, paint["torso"][1]))
+print({k: np.round(v).tolist() for k, v in C.items()})
 cfg.paints(add_paint, disc, poly, X, Y, C)
 
 ZOWN = np.zeros((H, W), np.int32)
