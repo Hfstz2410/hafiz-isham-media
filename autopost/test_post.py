@@ -18,7 +18,7 @@ SPAM = ('POST https://graph.facebook.com/v25.0/178/media_publish -> HTTP 403: {"
 CAPTION = "Circle of Safety: why your team hides mistakes from you. Read this."
 
 
-def fake_api(publish_error=None, live=None):
+def fake_api(publish_error=None, live=None, th_publish_error=None, th_live=None, th_status="FINISHED"):
     """live = list of media dicts returned by GET /{uid}/media."""
     calls = []
 
@@ -35,9 +35,15 @@ def fake_api(publish_error=None, live=None):
         if params and params.get("fields") == "status_code":
             return {"status_code": "FINISHED"}
         if url.endswith("/threads_publish"):
+            if th_publish_error:
+                raise api.ApiError(th_publish_error)
             return {"id": "TH1"}
+        if url.endswith("/threads") and method == "GET":
+            return {"data": th_live or []}
         if url.endswith("/threads"):
             return {"id": "TC1"}
+        if params and params.get("fields") == "status,error_message":
+            return {"status": th_status}
         if url.endswith("/me"):
             return {"id": "U1"}
         return {}
@@ -110,8 +116,38 @@ with tempfile.TemporaryDirectory() as d:
     check("next run does not retry no_retry item", not any(c[1].endswith("media_publish") for c in calls))
     check("legacy 2207051 entry not retried", json.loads(s.read_text())["t-legacy"]["status"] == "failed")
 
-# 6. threads still posts
-fake_api()
+# 6. threads: waits for container FINISHED, then publishes
+calls = fake_api()
 check("threads publish", post.post_threads({"text": "hi"}) == "TH1")
+check("threads checked container status before publish",
+      [c[1].split("/")[-1] for c in calls].index("TC1") < [c[1].split("/")[-1] for c in calls].index("threads_publish"))
+
+TXT = "67% say costs. 43% say staff. That's a survey of 415 SMEs."
+TH500 = 'POST .../threads_publish -> HTTP 500: {"error":{"message":"An unknown error has occurred.","code":1}}'
+
+# 7. threads publish 500 but live -> returns live id
+fake_api(th_publish_error=TH500, th_live=[{"id": "LIVE_T", "text": TXT, "timestamp": ts(1)}])
+check("threads 500 + live -> live id", post.post_threads({"text": TXT}) == "LIVE_T")
+
+# 8. threads publish 500, not live -> ApiError (retryable)
+fake_api(th_publish_error=TH500, th_live=[{"id": "OLD", "text": TXT, "timestamp": ts(60)}])
+try:
+    post.post_threads({"text": TXT})
+    check("threads 500 + not live raises", False)
+except api.ApiError:
+    check("threads 500 + not live raises ApiError", True)
+
+# 9. retry: earlier attempt went live -> no new container, no publish
+calls = fake_api(th_live=[{"id": "EARLIER", "text": TXT, "timestamp": ts(300)}])
+check("retry finds earlier live post", post.post_threads({"text": TXT, "_retry": True}) == "EARLIER")
+check("retry made no new post", not any(c[0] == "POST" for c in calls))
+
+# 10. container ERROR -> ApiError, never published
+calls = fake_api(th_status="ERROR")
+try:
+    post.post_threads({"text": TXT})
+    check("container ERROR raises", False)
+except api.ApiError:
+    check("container ERROR raises, not published", not any(c[1].endswith("threads_publish") for c in calls))
 
 print(f"\n{ok} checks passed")

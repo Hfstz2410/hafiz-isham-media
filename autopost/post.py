@@ -60,14 +60,63 @@ def validate(p):
         raise ValueError("platform must be threads or instagram")
 
 
+def threads_find_live(uid, tok, text, minutes):
+    """Id of a Threads post from the last `minutes` whose text starts like ours, else None."""
+    try:
+        r = api.http("GET", f"{api.THREADS_API}/{uid}/threads",
+                     {"fields": "id,text,timestamp", "limit": 10, "access_token": tok})
+    except api.ApiError:
+        return None
+    want = text.strip()[:40]
+    now = datetime.now(timezone.utc)
+    for m in r.get("data", []):
+        try:
+            ts = datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            continue
+        if now - ts <= timedelta(minutes=minutes) and (m.get("text") or "").strip()[:40] == want:
+            return m["id"]
+    return None
+
+
+def threads_wait(container, tok):
+    """Wait until Meta has finished preparing the container (publishing too early gives HTTP 500 code 1)."""
+    for _ in range(12):
+        time.sleep(SLEEP * 5)
+        try:
+            s = api.http("GET", f"{api.THREADS_API}/{container}",
+                         {"fields": "status,error_message", "access_token": tok})
+        except api.ApiError:
+            continue
+        if s.get("status") == "FINISHED":
+            return
+        if s.get("status") in ("ERROR", "EXPIRED"):
+            raise api.ApiError(f"threads container {container} {s.get('status')}: {s.get('error_message', '')}")
+    # Still not FINISHED after ~60s: try to publish anyway, Meta answers with the real reason.
+
+
 def post_threads(p):
     tok = api.need("THREADS_TOKEN")
     uid = api.http("GET", f"{api.THREADS_API}/me", {"fields": "id", "access_token": tok})["id"]
+    if p.get("_retry"):
+        # An earlier attempt failed. Never post twice: if it went live anyway, use that post.
+        live = threads_find_live(uid, tok, p["text"], minutes=24 * 60)
+        if live:
+            print(f"earlier attempt is live -> {live}")
+            return live
     c = api.http("POST", f"{api.THREADS_API}/{uid}/threads",
                  {"media_type": "TEXT", "text": p["text"], "access_token": tok})["id"]
-    time.sleep(SLEEP * 5)
-    return api.http("POST", f"{api.THREADS_API}/{uid}/threads_publish",
-                    {"creation_id": c, "access_token": tok})["id"]
+    threads_wait(c, tok)
+    try:
+        return api.http("POST", f"{api.THREADS_API}/{uid}/threads_publish",
+                        {"creation_id": c, "access_token": tok})["id"]
+    except api.ApiError:
+        time.sleep(SLEEP * 10)
+        live = threads_find_live(uid, tok, p["text"], minutes=10)
+        if live:
+            print(f"publish errored but post is live -> {live}")
+            return live
+        raise
 
 
 def ig_wait(container, tok):
@@ -193,7 +242,7 @@ def main():
                 state[pid] = {"status": "missed", "at": now.isoformat()}
             continue
         try:
-            p = resolve_images(p)
+            p = dict(resolve_images(p), _retry=bool(st.get("tries")))
             validate(p)
             if DRY:
                 print(f"DRY-RUN would post {pid} [{p['platform']}/{p.get('type','text')}]: {p.get('text','')[:70]!r}")
