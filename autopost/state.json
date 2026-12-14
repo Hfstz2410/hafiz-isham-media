@@ -123,5 +123,11 @@
     "status": "posted",
     "post_id": "17994860064073085",
     "at": "2026-12-14T07:55:12.967071+08:00"
+  },
+  "2026-12-14-threads-1227": {
+    "status": "failed",
+    "tries": 1,
+    "error": "POST https://graph.threads.net/v1.0/29244701311859034/threads_publish -> HTTP 500: {\"error\":{\"message\":\"An unknown error has occurred.\",\"type\":\"OAuthException\",\"code\":1,\"fbtrace_id\":\"AHv7tIuBfFCLjxiB83FPruK\"}}",
+    "at": "2026-12-14T12:28:19.540878+08:00"
   }
 }
