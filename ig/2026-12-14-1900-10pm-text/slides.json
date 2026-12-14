@@ -1,0 +1,10 @@
+{"handle":"@hafiz.isham","slides":[
+{"bg":"dark","kicker":"A cafe story · Friday night","head":"Delete that <em>10 p.m.</em> text first.","body":"The till is short again. Amir is tired, and he types fast.","swipe":true},
+{"bg":"light","kicker":"He hits send","head":"A minute later: <em>\"ok boss. sorry.\"</em>","card":{"type":"bubble","who":"Amir","text":"Daniel, the till is short AGAIN. Third time. You need to be more careful. If it happens again we need to talk about whether cashier is for you."}},
+{"bg":"light","kicker":"Saturday lunch","head":"Daniel is late. And very <em>quiet.</em>","body":"No jokes with the regulars. He won't handle a refund he already knows.","card":{"type":"bubble","who":"Hana","text":"Boss. Daniel asked me if he's going to get fired."}},
+{"bg":"light","kicker":"Monday · closing","head":"He keeps looking at the <em>clock.</em>","body":"Amir asks why.","card":{"type":"bubble","who":"Daniel","text":"Last bus is 10:20, boss. If I miss it, I have to Grab, and Grab at night is RM18."}},
+{"bg":"light","kicker":"Tuesday · two kopi at the corner table","head":"Sorry first. Then four <em>checks.</em>","card":{"type":"note","label":"Ask these","text":"What exactly? How, and who showed you? By when? What's in the way?"},"src":"Idea: Alex Hormozi, building on Andy Grove, in our own words."},
+{"bg":"light","kicker":"Say this, not that","head":"Fix it <em>together.</em>","card":{"type":"script","no":"If it happens again, we need to talk about your job.","yes":"Let's find what's making this hard. Then we'll fix it together, and check again next week."}},
+{"bg":"dark","kicker":"Recap · screenshot this","head":"Check your side <em>first.</em>","body":"When someone keeps failing at the same thing, check what you gave them before you judge what they gave you.","fine":"In person. In private. Attitude comes last."},
+{"bg":"dark","kicker":"From Amir's cafe","head":"Want to read where Amir <em>started?</em>","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]}
