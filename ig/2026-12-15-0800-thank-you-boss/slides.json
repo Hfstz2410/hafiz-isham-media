@@ -1,0 +1,81 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{
+"bg": "dark",
+"kicker": "Amir's cafe · what would you do?",
+"head": "\"Thank you, boss.\" Prep list? Still <em>undone.</em>",
+"body": "Amir's prize got the team moving. Just not on the job he needed.",
+"swipe": true
+},
+{
+"bg": "light",
+"kicker": "Tuesday night · the Star Board",
+"head": "Amir prints a <em>Star Board.</em>",
+"body": "The job he really needs done: the kitchen prep list.",
+"card": {
+"type": "note",
+"label": "The rules",
+"text": "A star for every task done on time. Five stars in a week wins a RM30 food voucher."
+}
+},
+{
+"bg": "light",
+"kicker": "Wednesday · Daniel",
+"head": "Stars for the <em>wrong</em> work.",
+"card": {
+"type": "bubble",
+"who": "Amir's story",
+"text": "Daniel loves it. By Wednesday he has eleven stars, mostly for wiping things that were already clean."
+}
+},
+{
+"bg": "light",
+"kicker": "The sauce bottles · Aisyah",
+"head": "A sticker for an <em>adult.</em>",
+"card": {
+"type": "bubble",
+"who": "Amir's story",
+"text": "Aisyah gets a star for refilling the sauce bottles and says, \"Thank you, boss,\" very politely, like a kindergarten student getting a sticker."
+}
+},
+{
+"bg": "dark",
+"kicker": "Friday · your call",
+"head": "By Friday, the prep list still <em>isn't done.</em>",
+"body": "A) Keep the board one more week. B) Give a bigger prize. C) Take it down and ask the team."
+},
+{
+"bg": "light",
+"kicker": "Sunday night · what Amir did",
+"head": "The board comes <em>down.</em>",
+"body": "Then Amir asks instead of tells.",
+"card": {
+"type": "bubble",
+"who": "Amir's story",
+"text": "Sunday night, the board comes down. (Daniel asks if he still gets his voucher. He does. A deal is a deal.)"
+}
+},
+{
+"bg": "light",
+"kicker": "The lesson",
+"head": "People chase whatever you count, not whatever you <em>need.</em>",
+"card": {
+"type": "note",
+"label": "Try this week",
+"text": "Swap one prize for one piece of trust. Instead of a reward, give someone ownership of something that matters."
+},
+"src": "Prize vs trust idea: Simon Sinek, Leaders Eat Last (2014), in our own words."
+},
+{
+"bg": "dark",
+"kicker": "Recap · count less, trust more",
+"head": "A thank-you is not a <em>reason.</em>",
+"card": {
+"type": "cta",
+"word": "SAFE",
+"text": "and I'll send you the free Chapter 1 PDF."
+}
+}
+]
+}
