@@ -4,11 +4,12 @@ slides.json: {"handle":"@hafiz.isham","kicker":"...","slides":[{
   "bg":"dark"|"light", "kicker":"FRIDAY, 11:40 A.M.", "head":"...<em>accent</em>...", "body":"...",
   "card":{"type":"bubble","who":"Amir","text":"..."} | {"type":"sheet","item":"Fresh milk","qty":"2","note":"should be 20"}
        | {"type":"note","label":"Idea","text":"..."} | {"type":"script","no":"...","yes":"..."} | {"type":"cta","word":"SAFE","text":"..."},
-  "src":"...", "swipe":true }]}
+  "src":"...", "swipe":true,
+  "bg_image":"assets/2026-W51/tip-01.jpg" (optional: path relative to slides.json, or https URL; photo sits under a navy/paper tint) }]}
 <em> = Gelasio italic accent (the Vol. 1 book font): gold on dark, ink + gold underline on light.
 Setup: same as render_slides.py, plus: cd /tmp && npm pack -q @fontsource/gelasio && (untar into /tmp/fonts like the others)
 """
-import asyncio, json, sys, glob, os
+import asyncio, json, sys, glob, os, pathlib
 from playwright.async_api import async_playwright
 INK="#0E1F33";GOLD="#F2B134";PAPER="#F5F6F3";SLATE="#4A5868"
 def font(fam,w,st="normal"):
@@ -16,7 +17,11 @@ def font(fam,w,st="normal"):
     return f"@font-face{{font-family:{fam.title()};font-weight:{w};font-style:{st};src:url(file://{m[0]})}}" if m else ""
 FF="".join(font(f,w) for f,ws in (("archivo",(600,800)),("inter",(400,600))) for w in ws)+font("gelasio",500,"italic")+font("gelasio",600,"italic")+font("gelasio",400,"italic")
 CSS=FF+f"""*{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1350px;font-family:Inter,sans-serif}}
-.s{{width:1080px;height:1350px;padding:150px 110px 170px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}}
+.s{{width:1080px;height:1350px;padding:150px 110px 170px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;isolation:isolate}}
+.img{{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}}
+.img:after{{content:"";position:absolute;inset:0}}
+.dark .img:after{{background:linear-gradient(180deg,rgba(14,31,51,.94) 0%,rgba(14,31,51,.82) 50%,rgba(14,31,51,.55) 100%)}}
+.light .img:after{{background:linear-gradient(180deg,rgba(245,246,243,.96) 0%,rgba(245,246,243,.86) 50%,rgba(245,246,243,.55) 100%)}}
 .dark{{background:radial-gradient(120% 80% at 85% 0%,#1B3352 0%,{INK} 55%);color:#EDEFEA}}
 .light{{background:{PAPER};color:{INK}}}
 .light:before{{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(14,31,51,.025) 0 2px,transparent 2px 6px);pointer-events:none}}
@@ -65,8 +70,10 @@ async def main(spec,out):
         for i,s in enumerate(S,1):
             body=(f"<div class='kick'>{s['kicker']}</div>" if s.get('kicker') else "")+f"<h1>{s['head']}</h1>"
             body+=(f"<p>{s['body']}</p>" if s.get('body') else "")+(card(s['card']) if s.get('card') else "")+(f"<div class='src'>{s['src']}</div>" if s.get('src') else "")
+            bi=s.get("bg_image");bu=(bi if bi and bi.startswith("http") else pathlib.Path(os.path.dirname(os.path.abspath(spec)),bi).resolve().as_uri()) if bi else ""
+            img=(f"<div class='img' style=\"background-image:url('{bu}')\"></div>" if bi else "")
             extra=(f"<div class='swipe'>Save this · swipe →</div>" if s.get('swipe') else "")+(f"<div class='fine'>{s['fine']}</div>" if s.get('fine') else "")
-            doc=f"<html><head><style>{CSS}</style></head><body><div class='s {s.get('bg','light')}'><div class='top'><span class='handle'>{h}</span><span class='pill'>{i}/{n}</span></div>{body}{extra}<div class='bar'><span style='width:{i/n*100:.1f}%'></span></div></div></body></html>"
+            doc=f"<html><head><style>{CSS}</style></head><body><div class='s {s.get('bg','light')}'>{img}<div class='top'><span class='handle'>{h}</span><span class='pill'>{i}/{n}</span></div>{body}{extra}<div class='bar'><span style='width:{i/n*100:.1f}%'></span></div></div></body></html>"
             open('/tmp/_slide2.html','w').write(doc);await pg.goto('file:///tmp/_slide2.html');await pg.wait_for_timeout(400)
             await pg.screenshot(path=f'{out}/slide-{i}.jpg',type='jpeg',quality=90)
         await b.close()

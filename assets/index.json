@@ -1,0 +1,60 @@
+[
+ {
+  "file": "assets/2026-W51/tip-01.jpg",
+  "tag": "tip-hands-one-page",
+  "pillar": "Tip",
+  "look": "B-photo",
+  "scene": "Hands writing on one blank page at a cafe table, glass of kopi, phone face down. Empty navy top third.",
+  "prompt": "STYLE B (photo background): natural-light photograph, soft and slightly desaturated, toned toward navy #14233A and cream #F4EFE6 so white headline text stays readable on top. Shallow depth of field, calm and quiet. Hands, objects and empty spaces only. No recognisable faces, no full people. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE (pillar: Tip): close-up, top-down three-quarter angle, of a supervisor's hands writing with a pen on a single blank sheet of paper on a wooden cafe table, a glass of kopi with condensed milk beside it, a phone lying face down. Morning window light from the left. Save the final image as pilot-1-tip-photo.png in this folder.",
+  "aspect": "4:5",
+  "size": "1080x1350",
+  "date": "2026-12-14",
+  "approved": true,
+  "approved_by": "Hafiz, 14 Dec 2026 (style pilot)",
+  "used_on": [],
+  "note": "Photo: background layer only, and only after Hafiz approves the v2 rules doc change."
+ },
+ {
+  "file": "assets/2026-W51/amir-scene-01.jpg",
+  "tag": "amir-ch4-empty-chiller",
+  "pillar": "Amir scene",
+  "look": "A-drawn",
+  "scene": "Vol. 1 Ch 4: Amir at the open chiller holding the order sheet, two cartons and a syrup bottle left. Empty ivory top third.",
+  "prompt": "STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE (pillar: Amir scene, Vol. 1 Chapter 4): AMIR, the fictional character in the attached reference sheet. Match the attached sheet exactly: same face, short dark hair, navy long-sleeve shirt with rolled sleeves, white bib apron with a small gold badge, dark grey trousers. He stands at an open cafe chiller at lunch time, holding a blank order sheet in one hand, looking at it with a worried, held-back frown. The chiller shelves are almost empty: two small cartons only. Behind him a soft, simple cafe bar with an espresso machine. Medium-wide shot, Amir in the lower two thirds. Save the final image as pilot-2-amir-drawn.png in this folder. [Edited once: window landmark removed, syrup bottle added to match the book.]",
+  "aspect": "4:5",
+  "size": "1080x1350",
+  "date": "2026-12-14",
+  "approved": true,
+  "approved_by": "Hafiz, 14 Dec 2026 (style pilot)",
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W51/issue-01.jpg",
+  "tag": "issue-cafe-after-closing",
+  "pillar": "Issue",
+  "look": "B-photo",
+  "scene": "Empty cafe after closing, chairs on tables, one pendant light, apron and cup on the counter. Empty navy top third.",
+  "prompt": "STYLE B (photo background): natural-light photograph, soft and slightly desaturated, toned toward navy #14233A and cream #F4EFE6 so white headline text stays readable on top. Shallow depth of field, calm and quiet. Hands, objects and empty spaces only. No recognisable faces, no full people. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE (pillar: Issue): an empty small cafe just after closing at night. Chairs turned upside down on the tables, one warm pendant light still on over the counter, a folded apron and a single empty cup left on the counter. Quiet, a little tired, honest mood. Save the final image as pilot-3-issue-photo.png in this folder.",
+  "aspect": "4:5",
+  "size": "1080x1350",
+  "date": "2026-12-14",
+  "approved": true,
+  "approved_by": "Hafiz, 14 Dec 2026 (style pilot)",
+  "used_on": [],
+  "note": "Photo: background layer only, and only after Hafiz approves the v2 rules doc change."
+ },
+ {
+  "file": "assets/2026-W51/flip-01.jpg",
+  "tag": "flip-messy-vs-neat-counter",
+  "pillar": "Flip",
+  "look": "A-drawn",
+  "scene": "Split counter: messy cups, spilled sugar, tipped jug on the left; same objects neat on the right. Empty cream top third.",
+  "prompt": "STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE (pillar: Flip, before and after): a still-life split down the middle of one cafe counter. Left half: messy, crooked cups, spilled sugar, tangled blank receipts, a tipped milk jug. Right half: the same objects neat, aligned and calm, milk jug upright, cups in a row. No people. Objects sit in the lower two thirds. Save the final image as pilot-4-flip-drawn.png in this folder.",
+  "aspect": "4:5",
+  "size": "1080x1350",
+  "date": "2026-12-14",
+  "approved": true,
+  "approved_by": "Hafiz, 14 Dec 2026 (style pilot)",
+  "used_on": []
+ }
+]
