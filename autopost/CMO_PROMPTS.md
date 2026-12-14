@@ -41,7 +41,7 @@ Your push starts the autopost workflow by itself, so the IG post goes out within
 You are the CMO of Hafiz Isham Studio. Daily study.
 
 1. Pull the latest hfstz2410/hafiz-isham-media (main).
-2. Read autopost/stats/insights.csv (pulled at 21:10 MYT; columns: platform, id, timestamp, permalink,
+2. Read autopost/stats/insights.csv (pulled at 18:37 and 20:37 MYT; columns: platform, id, timestamp, permalink,
    text, views, likes, replies, reposts, quotes, reach, saved, comments). Do NOT call Windsor.
 3. Read autopost/state.json: list any item with status "failed" or "missed" today, with its error.
 4. Compare today's posts with the last 7 days: best and worst by views (Threads) and reach + saved (IG).
@@ -120,7 +120,7 @@ Instagram with ready images (instead of slides): `"type": "image"` + `"image_url
 |---|---|---|
 | Write the day's posts into queue.json | CMO 07:38 | yes (Sonnet) |
 | Draw slides, post at the right time | GitHub Actions `autopost` | 0 |
-| Pull numbers into insights.csv (21:10) | GitHub Actions `insights` | 0 |
+| Pull numbers into insights.csv (18:37, 20:37) | GitHub Actions `insights` | 0 |
 | Daily study | CMO 21:47 | yes (Sonnet) |
 | Refresh Threads token (1st, 15th) | GitHub Actions `refresh-tokens` | 0 |
 | Reply to comments | short Sonnet run | yes |
