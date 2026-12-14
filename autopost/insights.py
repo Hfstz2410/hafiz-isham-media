@@ -59,8 +59,41 @@ def ig_rows():
     return rows
 
 
+NUMS = ["views", "likes", "replies", "reposts", "quotes", "reach", "saved", "comments"]
+
+
+def keep_best(rows):
+    """Counts only grow. Meta sometimes answers 0 for a while (seen 2026-12-14 midday: all views 0),
+    so a number never goes below what the last CSV had for the same post."""
+    if not OUT.exists():
+        return rows
+    with OUT.open(newline="", encoding="utf-8") as f:
+        old = {(r["platform"], r["id"]): r for r in csv.DictReader(f)}
+    kept = 0
+    for r in rows:
+        o = old.get((r["platform"], r["id"]))
+        if not o:
+            continue
+        for k in NUMS:
+            try:
+                before, now = int(o.get(k) or 0), int(r.get(k) or 0)
+            except ValueError:
+                continue
+            if before > now:
+                r[k] = before
+                kept += 1
+    if kept:
+        print(f"Meta returned lower numbers for {kept} values; kept the previous (higher) ones")
+    return rows
+
+
 def main():
     rows = threads_rows() + ig_rows()
+    for plat in ("threads", "instagram"):
+        x = [r for r in rows if r["platform"] == plat]
+        if x and not any(str(r.get("views", "")) not in ("", "0") for r in x):
+            print(f"::warning::{plat}: Meta returned 0 views for every post (Meta-side delay). Previous numbers kept.")
+    rows = keep_best(rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
@@ -68,7 +101,6 @@ def main():
         for r in rows:
             w.writerow({c: r.get(c, "") for c in COLS})
     print(f"wrote {len(rows)} rows -> {OUT}")
-
 
 if __name__ == "__main__":
     main()

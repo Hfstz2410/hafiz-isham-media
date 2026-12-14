@@ -1,7 +1,9 @@
 name: insights
 on:
   schedule:
-    - cron: "10 13 * * *"   # 21:10 MYT, before the 21:47 CMO daily study
+    # GitHub often starts scheduled runs 1-2 hours late, so pull twice, well before the 21:47 CMO study.
+    - cron: "37 10 * * *"   # 18:37 MYT
+    - cron: "37 12 * * *"   # 20:37 MYT
   workflow_dispatch:
 
 permissions:
