@@ -1,0 +1,13 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{"bg":"dark","kicker":"Malaysia · October retail","head":"Retail up 7.5%. The <em>wrong</em> number?","body":"A good month can hide the one number that matters.","src":"Source: DOSM, via The Star, 11 Dec 2026","swipe":true},
+{"bg":"light","kicker":"The stake","head":"Big number. Is it <em>your</em> number?","body":"Retail sales hit RM74.5bil in October, up 7.5% in a year. Nice. But is yours the number that matters?","card":{"type":"bubble","who":"Ask yourself","text":"Which number do you watch most closely? Is it the number that truly matters?"},"src":"Source: DOSM, via The Star, 11 Dec 2026"},
+{"bg":"light","kicker":"Check 1 · name it","head":"Pick <em>one</em> result.","card":{"type":"bubble","who":"Try this week","text":"Write down the single result that matters most for your team this month. Not five. One."}},
+{"bg":"light","kicker":"Check 2 · sort it","head":"Split your list in <em>two.</em>","body":"Both matter, but notice which one eats your day.","card":{"type":"bubble","who":"Try this week","text":"Mark each task as \"moves the big result\" or \"just keeps things running.\""}},
+{"bg":"light","kicker":"Check 3 · before you speed up","head":"Faster isn't always <em>better.</em>","card":{"type":"bubble","who":"Try this week","text":"Before you make anything faster or cheaper, ask: \"If this goes up, does the big result go up too?\""}},
+{"bg":"light","kicker":"Check 4 · ask them","head":"Ask the people you <em>serve.</em>","card":{"type":"bubble","who":"Try this week","text":"Ask three customers (or whoever your team serves) what they value most. You might be surprised."}},
+{"bg":"dark","kicker":"Recap · save this","head":"One result. Sort the list. Ask <em>first.</em>","body":"1. Name one result. 2. Sort every task. 3. Ask before you speed up. 4. Ask three customers.","card":{"type":"note","label":"The idea","text":"A leader's job: find the one action that moves the goal, then keep the team on it."},"src":"Idea: Alex Hormozi, in our own words."},
+{"bg":"dark","kicker":"Free chapter","head":"Start with Chapter 1, <em>free.</em>","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]
+}
