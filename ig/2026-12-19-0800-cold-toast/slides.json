@@ -1,0 +1,89 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{
+"bg": "dark",
+"kicker": "Vol. 1, Ch 1 · Monday rush",
+"head": "14 drinks. 20 minutes. <em>Cold toast.</em>",
+"body": "Amir got promoted to supervisor last month. Then the Monday rush hit.",
+"swipe": true
+},
+{
+"bg": "light",
+"kicker": "Monday, 8:15 a.m.",
+"head": "The queue is out <em>the door.</em>",
+"body": "Fourteen drinks waiting. He does what he's always done. He nudges Hana off the espresso machine.",
+"card": {
+"type": "bubble",
+"who": "Amir",
+"text": "It's okay, let me do it. Faster lah."
+}
+},
+{
+"bg": "light",
+"kicker": "Behind the machine",
+"head": "Shot, steam, pour, <em>next.</em>",
+"body": "Daniel is stuck with a refund. Kak Ros keeps ringing the kitchen bell. Hana wipes the same counter for the third time.",
+"card": {
+"type": "bubble",
+"who": "Vol. 1, Chapter 1",
+"text": "Behind him, though, the cafe is quietly falling apart."
+}
+},
+{
+"bg": "light",
+"kicker": "9:00 a.m.",
+"head": "Mr. Lim <em>walks in.</em>",
+"body": "He looks at the dirty tables. Then he looks at Amir, sweaty and proud, behind the machine.",
+"card": {
+"type": "note",
+"label": "The 9:00 scoreboard",
+"text": "Drinks made: 14<br>Tables: dirty<br>Toast at the pass: cold"
+}
+},
+{
+"bg": "dark",
+"kicker": "Your turn",
+"head": "What would you do in <em>Amir's</em> place?",
+"card": {
+"type": "note",
+"label": "Pick one",
+"text": "A) Keep going. The queue is long.<br>B) Step back. Ask Hana and Daniel what they need.<br>C) Ask Mr. Lim what he expects."
+}
+},
+{
+"bg": "light",
+"kicker": "Tuesday to Friday",
+"head": "Was he lazy at the cashier? <em>Nope.</em>",
+"body": "Nobody had ever shown him how to handle a refund. So Amir shows him, step by step. Daniel handles two refunds on his own.",
+"card": {
+"type": "bubble",
+"who": "By Friday",
+"text": "Hana is faster than she's ever been."
+}
+},
+{
+"bg": "dark",
+"kicker": "Recap · screenshot this",
+"head": "Grab the work, and your team hears <em>this.</em>",
+"body": "Every time you grab the work, you send your team a quiet message: \"I don't trust you with this.\"",
+"card": {
+"type": "note",
+"label": "Try this week",
+"text": "1. List what you did in the rush.<br>2. Teach one task, step by step.<br>3. Guide, don't grab."
+},
+"src": "Idea: Alex Hormozi, as explained in Vol. 1 Ch 1: if everything depends on you, you built a job with helpers, not a team. Paraphrased."
+},
+{
+"bg": "dark",
+"kicker": "More from Amir's cafe",
+"head": "Get <em>Chapter 1</em> free.",
+"card": {
+"type": "cta",
+"word": "SAFE",
+"text": "and I'll send you the free Chapter 1 PDF."
+},
+"fine": "Amir and the cafe are fictional."
+}
+]
+}
