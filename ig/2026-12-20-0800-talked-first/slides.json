@@ -1,0 +1,80 @@
+{
+ "handle": "@hafiz.isham",
+ "slides": [
+  {
+   "bg": "dark",
+   "kicker": "Vol. 1, Ch 5 · Before Monday's meeting",
+   "head": "You talked first. They <em>went quiet.</em>",
+   "body": "A 3-step script for your next team meeting.",
+   "swipe": true
+  },
+  {
+   "bg": "light",
+   "kicker": "Your turn · be honest",
+   "head": "Who talked <em>the most?</em>",
+   "card": {
+    "type": "bubble",
+    "who": "Vol. 1, Chapter 5",
+    "text": "In your last team meeting, who talked the most? Was it you?"
+   }
+  },
+  {
+   "bg": "light",
+   "kicker": "Why it matters",
+   "head": "Your words weigh <em>more</em> than you think.",
+   "card": {
+    "type": "bubble",
+    "who": "Vol. 1, Chapter 5",
+    "text": "The moment you say what you want, most people quietly drop what they were going to say. Not because they agree. Because it feels risky to disagree with the boss."
+   }
+  },
+  {
+   "bg": "light",
+   "kicker": "Step 1 · before the meeting",
+   "head": "Write the <em>question</em> first.",
+   "card": {
+    "type": "note",
+    "label": "Try this week",
+    "text": "Write the question, not the answer. Put the problem on a whiteboard or in the group chat before you share your own view."
+   }
+  },
+  {
+   "bg": "light",
+   "kicker": "Step 2 · in the meeting",
+   "head": "Then speak <em>last.</em>",
+   "card": {
+    "type": "note",
+    "label": "Try this week",
+    "text": "Speak last in your next meeting. Ask the question, then stay quiet until everyone has spoken. Yes, even if it's awkward."
+   }
+  },
+  {
+   "bg": "light",
+   "kicker": "Step 3 · say this",
+   "head": "Ask the <em>quiet one.</em>",
+   "card": {
+    "type": "bubble",
+    "who": "Try this week",
+    "text": "Ask the quiet one directly. \"Hana, what do you think?\" Some people will never jump in, but they'll answer when invited."
+   }
+  },
+  {
+   "bg": "light",
+   "kicker": "Recap · screenshot this",
+   "head": "You don't have to have the <em>best idea.</em>",
+   "body": "You have to make sure the best idea gets heard.",
+   "card": {
+    "type": "note",
+    "label": "Your next meeting",
+    "text": "1. Write the question, not the answer.<br>2. Speak last.<br>3. Ask the quiet one directly."
+   },
+   "src": "Idea: Simon Squibb asks one question, then mostly listens (What's Your Dream?). Paraphrased, as in Vol. 1 Ch 5."
+  },
+  {
+   "bg": "dark",
+   "kicker": "From Vol. 1, Chapter 5",
+   "head": "📘 Link in <em>bio.</em>",
+   "body": "A script for your next meeting. Vol. 1 of my ebook: RM19.99, with a 3-day money-back guarantee."
+  }
+ ]
+}
