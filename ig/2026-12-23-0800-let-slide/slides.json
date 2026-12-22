@@ -1,0 +1,13 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{"bg":"dark","kicker":"Vol. 2, Ch 12 · Year-end check","head":"What are you still letting slide this <em>December?</em>","body":"A five-minute check before 2027. One honest list.","swipe":true,"bg_image":"../../assets/2026-W52/issue-01.jpg"},
+{"bg":"light","kicker":"The part nobody tells you","head":"They learn from what you <em>let slide.</em>","body":"Not from the briefing. Not from the poster.","card":{"type":"bubble","who":"Vol. 2, Chapter 12","text":"Your team doesn't learn your standards from what you say. They learn them from what you let slide."}},
+{"bg":"light","kicker":"The wall vs. the floor","head":"Hope on the wall. <em>Reality</em> on the floor.","card":{"type":"bubble","who":"Vol. 2, Chapter 12","text":"The rules on the wall are what you hope for. What you reward and tolerate is what you actually get."}},
+{"bg":"light","kicker":"What the experts teach","head":"They watch the person <em>next to them.</em>","body":"One slip with no reply teaches the whole shift.","card":{"type":"note","label":"Idea · Alex Hormozi","text":"People don't only learn from what happens to them. They learn from what happens to the person next to them."},"src":"Idea: Alex Hormozi, The Game podcast. Explained in our own words."},
+{"bg":"light","kicker":"Try this week","head":"Write the <em>list.</em>","card":{"type":"note","label":"Try this · Chapter 12","text":"List what you've been letting slide. Write down every standard you've seen broken this month without saying anything. Be honest about who broke them."}},
+{"bg":"light","kicker":"When you speak up","head":"Talk to <em>one person,</em> privately.","body":"Don't warn the whole team about one person's slip.","card":{"type":"script","no":"Everyone must follow the rules, okay?","yes":"(privately) I noticed the tables. Is something making that hard, or did I not make it clear?"}},
+{"bg":"dark","kicker":"Recap · screenshot this","head":"Your real rules are what you <em>allow.</em>","card":{"type":"note","label":"This week","text":"1. List what slid this month.<br>2. Remember: they watch the person next to them.<br>3. Speak to one person, privately."},"src":"Your turn: If a new hire watched your team for one week without reading any rules, what would they think the real rules are?"},
+{"bg":"dark","kicker":"Free chapter","head":"Get <em>Chapter 1</em> free.","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]
+}
