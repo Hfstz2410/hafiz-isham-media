@@ -26,6 +26,9 @@ STYLE B (photo background): natural-light photograph, soft and slightly desatura
 PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark.
 ```
 **Amir:** attach `video/assets/chars/reference/2026-12-10-amir-a1-turnaround.png` with `-i` and add: "AMIR, the fictional character in the attached reference sheet. Match the attached sheet exactly: same face, short dark hair, navy long-sleeve shirt with rolled sleeves, white bib apron with a small gold badge, dark grey trousers."
+**Kak Ros:** attach `video/assets/chars/reference/2026-12-21-kak-ros-full-body.png` with `-i` and add: "KAK ROS, the fictional woman in the attached reference image. Match her exactly: mature Malaysian woman, dark brown hair with a few grey strands in a low bun, no headscarf, dark green shirt with rolled sleeves, plain cream kitchen apron, charcoal trousers."
+**Daniel:** attach `video/assets/chars/reference/2026-12-10-daniel-full-body.png` with `-i` and add: "DANIEL, the fictional young man in the attached reference image. Match him exactly: curly dark hair, plain yellow cap, plain blue T-shirt, dark blue trousers, no apron."
+**Two characters in one scene:** attach both files after one `-i` (Amir first) and say which attached image is which person.
 **Book scenes:** describe the scene exactly as the book text says (props, time, who is there).
 
 ## Banned
