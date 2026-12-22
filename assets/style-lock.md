@@ -28,7 +28,9 @@ PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4
 **Amir:** attach `video/assets/chars/reference/2026-12-10-amir-a1-turnaround.png` with `-i` and add: "AMIR, the fictional character in the attached reference sheet. Match the attached sheet exactly: same face, short dark hair, navy long-sleeve shirt with rolled sleeves, white bib apron with a small gold badge, dark grey trousers."
 **Kak Ros:** attach `video/assets/chars/reference/2026-12-21-kak-ros-full-body.png` with `-i` and add: "KAK ROS, the fictional woman in the attached reference image. Match her exactly: mature Malaysian woman, dark brown hair with a few grey strands in a low bun, no headscarf, dark green shirt with rolled sleeves, plain cream kitchen apron, charcoal trousers."
 **Daniel:** attach `video/assets/chars/reference/2026-12-10-daniel-full-body.png` with `-i` and add: "DANIEL, the fictional young man in the attached reference image. Match him exactly: curly dark hair, plain yellow cap, plain blue T-shirt, dark blue trousers, no apron."
-**Two characters in one scene:** attach both files after one `-i` (Amir first) and say which attached image is which person.
+**Hana:** attach `video/assets/chars/reference/2026-12-10-hana-full-body.png` with `-i` and add: "HANA, the fictional young woman in the attached reference image. Match her exactly: dark brown hair in a high top bun with a side fringe, grey-blue shirt with rolled sleeves, plain beige bib apron with a front pocket, charcoal trousers, black shoes."
+**Mr. Lim:** attach `video/assets/chars/reference/2026-12-11-mr-lim-full-body.png` with `-i` and add: "MR. LIM, the fictional older man in the attached reference image. Match him exactly: short thinning grey hair, thin dark rectangular glasses, cream long-sleeve shirt under a charcoal V-neck knit vest, dark trousers, brown shoes, no apron."
+**Two or more characters in one scene:** attach all their files after one `-i` (Amir first) and say which attached image is which person.
 **Book scenes:** describe the scene exactly as the book text says (props, time, who is there).
 
 ## Banned
