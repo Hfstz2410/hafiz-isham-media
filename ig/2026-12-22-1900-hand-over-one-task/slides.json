@@ -1,0 +1,13 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{"bg":"dark","kicker":"Tip · 3 small moves","head":"Still doing <em>their</em> work?","body":"Stop this week. One task, one sentence, one step back.","swipe":true},
+{"bg":"light","kicker":"Why it matters","head":"Grabbing the work <em>quietly</em> costs you.","body":"And every time you do it for them, they lose a chance to get better at it.","card":{"type":"bubble","who":"Vol. 1, Chapter 1","text":"Every time you grab the work, you send your team a quiet message: \"I don't trust you with this.\""}},
+{"bg":"light","kicker":"Move 1 · Pick it","head":"Pick one <em>small</em> task.","body":"Not the scary one. Cups, order sheet, closing list. Whatever you do on autopilot.","card":{"type":"note","label":"Try this week","text":"Pick something small you always do."}},
+{"bg":"light","kicker":"Move 2 · Teach it","head":"Teach it <em>once.</em> Then step back.","body":"Show every step one time. Then it belongs to them.","card":{"type":"note","label":"Try this week","text":"Teach it once, then let someone else own it, even if they're slower at first."}},
+{"bg":"light","kicker":"Move 3 · Swap a sentence","head":"Change <em>one</em> line you say.","body":"Then guide, don't grab.","card":{"type":"script","no":"Let me do it.","yes":"Show me how you'd do it."}},
+{"bg":"light","kicker":"Your turn","head":"Who has grown the <em>most?</em>","body":"Write the answer down. Then do more of it.","card":{"type":"note","label":"Think about it","text":"Who on your team has grown the most since you started leading? What did you do that helped them?"}},
+{"bg":"dark","kicker":"Recap · screenshot this","head":"Pick. Teach. <em>Swap.</em>","body":"Three small moves before January.","card":{"type":"note","label":"This week","text":"1. Pick one small task.<br>2. Teach it once.<br>3. Say \"Show me how you'd do it.\""}},
+{"bg":"dark","kicker":"More for new supervisors","head":"Get <em>Chapter 1</em> free.","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]
+}
