@@ -56,5 +56,137 @@
   "approved": true,
   "approved_by": "Hafiz, 14 Dec 2026 (style pilot)",
   "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/amir-scene-02.jpg",
+  "tag": "amir-scene-02",
+  "pillar": "Amir scene",
+  "scene": "Amir and Kak Ros stand side by side at a kitchen prep table. Kak Ros is the fictional woman in the second attached image; match her exactly: mature Malaysian woman, dark brown hair with a few grey strands in a low bun, no headscarf, dark green shirt with rolled sleeves, plain cream kitchen apron. Amir is chopping onions on a wooden board, she works calmly beside him. Warm afternoon light.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. AMIR, the fictional character in the attached reference sheet. Match the attached sheet exactly: same face, short dark hair, navy long-sleeve shirt with rolled sleeves, white bib apron with a small gold badge, dark grey trousers. Draw him once only; the sheet is a character reference, not a layout. SCENE: Amir and Kak Ros stand side by side at a kitchen prep table. Kak Ros is the fictional woman in the second attached image; match her exactly: mature Malaysian woman, dark brown hair with a few grey strands in a low bun, no headscarf, dark green shirt with rolled sleeves, plain cream kitchen apron. Amir is chopping onions on a wooden board, she works calmly beside him. Warm afternoon light. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/tip-02.jpg",
+  "tag": "tip-02",
+  "pillar": "Tip",
+  "scene": "View of two people's hands at an espresso machine on a cafe counter, only hands and forearms, no faces. The learner (cream sleeves, from the right) holds a cup in one hand and pours milk from a small jug with the other. The guide (navy sleeves, from the left) gently steadies the bottom of the jug with one hand and rests the other hand flat on the counter. Exactly four hands, each clearly attached to its own sleeve, none overlapping in a confusing way.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: View of two people's hands at an espresso machine on a cafe counter, only hands and forearms, no faces. The learner (cream sleeves, from the right) holds a cup in one hand and pours milk from a small jug with the other. The guide (navy sleeves, from the left) gently steadies the bottom of the jug with one hand and rests the other hand flat on the counter. Exactly four hands, each clearly attached to its own sleeve, none overlapping in a confusing way. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/issue-01.jpg",
+  "tag": "issue-01",
+  "pillar": "Issue",
+  "scene": "A completely blank clipboard checklist hanging on a cafe kitchen wall next to one empty hook, above a tidy counter. Calm and tidy. No people.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A completely blank clipboard checklist hanging on a cafe kitchen wall next to one empty hook, above a tidy counter. Calm and tidy. No people. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/flip-01.jpg",
+  "tag": "flip-01",
+  "pillar": "Flip",
+  "scene": "A young adult Malaysian staff member (woman, plain slate apron) stands small and quiet behind a cafe counter while one large soft shadow of an unseen person falls across the counter and lower wall.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A young adult Malaysian staff member (woman, plain slate apron) stands small and quiet behind a cafe counter while one large soft shadow of an unseen person falls across the counter and lower wall. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/script-01.jpg",
+  "tag": "script-01",
+  "pillar": "Script",
+  "scene": "Two wooden chairs at a small cafe table with two cups of kopi. One empty chair faces the viewer. No people.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: Two wooden chairs at a small cafe table with two cups of kopi. One empty chair faces the viewer. No people. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/amir-scene-03.jpg",
+  "tag": "amir-scene-03",
+  "pillar": "Amir scene",
+  "scene": "Amir stands inside at his cafe window, seen from the side, looking across a quiet road at another small generic single-storey cafe with a long completely blank banner and a short queue of simple distant figures. For this scene the generic cafe opposite is the only building in the window view.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. AMIR, the fictional character in the attached reference sheet. Match the attached sheet exactly: same face, short dark hair, navy long-sleeve shirt with rolled sleeves, white bib apron with a small gold badge, dark grey trousers. Draw him once only; the sheet is a character reference, not a layout. SCENE: Amir stands inside at his cafe window, seen from the side, looking across a quiet road at another small generic single-storey cafe with a long completely blank banner and a short queue of simple distant figures. For this scene the generic cafe opposite is the only building in the window view. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/flip-02.jpg",
+  "tag": "flip-02",
+  "pillar": "Flip",
+  "scene": "A completely blank laminated sign on a staff-room door, and beside it a small group of four Malaysian cafe staff in aprons talking in a friendly circle.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A completely blank laminated sign on a staff-room door, and beside it a small group of four Malaysian cafe staff in aprons talking in a friendly circle. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/issue-02.jpg",
+  "tag": "issue-02",
+  "pillar": "Issue",
+  "scene": "A cosy cafe corner: a sofa, a side table with a cup of kopi and a plate of kaya toast, an empty reading spot with a cushion. No people.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A cosy cafe corner: a sofa, a side table with a cup of kopi and a plate of kaya toast, an empty reading spot with a cushion. No people. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/amir-scene-04.jpg",
+  "tag": "amir-scene-04",
+  "pillar": "Amir scene",
+  "scene": "Amir and Daniel sit at a corner table in the cafe after closing. Daniel is the fictional young man in the second attached image; match him exactly: curly dark hair, plain yellow cap, plain blue T-shirt, no apron. Between them lie one blank sheet of paper, two cups and a calculator with a blank screen and plain unmarked keys. No numbers visible. Evening light.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. AMIR, the fictional character in the attached reference sheet. Match the attached sheet exactly: same face, short dark hair, navy long-sleeve shirt with rolled sleeves, white bib apron with a small gold badge, dark grey trousers. Draw him once only; the sheet is a character reference, not a layout. SCENE: Amir and Daniel sit at a corner table in the cafe after closing. Daniel is the fictional young man in the second attached image; match him exactly: curly dark hair, plain yellow cap, plain blue T-shirt, no apron. Between them lie one blank sheet of paper, two cups and a calculator with a blank screen and plain unmarked keys. No numbers visible. Evening light. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/tip-03.jpg",
+  "tag": "tip-03",
+  "pillar": "Tip",
+  "scene": "A Malaysian cafe supervisor (woman in her thirties, navy shirt, plain apron) listens calmly to a nervous young male staff member beside a drinks chiller holding plain unlabelled bottles. Soft light.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A Malaysian cafe supervisor (woman in her thirties, navy shirt, plain apron) listens calmly to a nervous young male staff member beside a drinks chiller holding plain unlabelled bottles. Soft light. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/script-02.jpg",
+  "tag": "script-02",
+  "pillar": "Script",
+  "scene": "A younger Malaysian supervisor (woman in her twenties, navy shirt) sits across from an experienced older woman cook in a kitchen apron at a quiet kitchen table. The younger one explains with her hands, the older one listens.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A younger Malaysian supervisor (woman in her twenties, navy shirt) sits across from an experienced older woman cook in a kitchen apron at a quiet kitchen table. The younger one explains with her hands, the older one listens. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
+ },
+ {
+  "file": "assets/2026-W52/flip-03.jpg",
+  "tag": "flip-03",
+  "pillar": "Flip",
+  "scene": "A cafe at closing time: the front counter is clear and empty, and three Malaysian staff in matching slate aprons finish tasks on their own, one wiping a table, one stacking cups, one sweeping. No boss or manager in frame.",
+  "prompt": "Use the built-in image_gen tool. STYLE A (drawn): premium geometric editorial illustration, about 80 percent clean geometric shapes with softened corners and 20 percent subtle paper-grain texture inside flat colour areas. Flat colour with exactly one shadow tone per surface, warm key light from the top-left, soft ground shadow. No black outlines, no gradients, no glossy highlights. Mature adult look. NOT childrens book, NOT chibi, NOT anime, NOT 3D, NOT photorealistic, NOT corporate clip art, NOT Corporate Memphis. PALETTE: navy #14233A and #0E1F33, gold #E8A93B as small accents only, cream #F4EFE6, ivory #EDE8DC, slate #4A5868, warm wood tones, natural Malaysian skin tones. SETTING: a calm Malaysian cafe or small office in Kuching. COMPOSITION: portrait 2:3; keep the TOP THIRD of the frame empty and calm (plain wall or soft background) for a headline that will be added later. RULES: absolutely no text, letters, numbers, signage, labels, logos or brand marks anywhere in the image (paper and screens stay blank). No real or identifiable people, no celebrity, no copyrighted character, no watermark. SCENE: A cafe at closing time: the front counter is clear and empty, and three Malaysian staff in matching slate aprons finish tasks on their own, one wiping a table, one stacking cups, one sweeping. No boss or manager in frame. All heads and objects stay in the lower 60 percent of the frame; above them only plain, empty wall or soft background. Every hand is natural with five fingers. Any window view shows trees, river and plain sky only, no buildings, no landmarks.",
+  "date": "2026-12-22",
+  "look": "A",
+  "approved": true,
+  "used_on": []
  }
 ]
