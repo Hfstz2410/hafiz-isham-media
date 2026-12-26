@@ -1,0 +1,12 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{"bg":"dark","kicker":"Tip · one sentence","head":"Staff hiding mistakes? Check your <em>first words.</em>","body":"What you say in the first ten seconds decides what they tell you next time.","swipe":true,"bg_image":"../../assets/2026-W52/tip-03.jpg"},
+{"bg":"light","kicker":"Why it matters","head":"Shout once, and you get <em>hidden</em> mistakes.","body":"Hidden mistakes are always more expensive.","card":{"type":"bubble","who":"Vol. 1, Chapter 4","text":"When people are afraid of you, you don't get fewer mistakes. You get hidden mistakes."}},
+{"bg":"light","kicker":"Step 1 · Say it","head":"Open with <em>thanks.</em>","body":"Bad news, big or small. Same first sentence.","card":{"type":"note","label":"Try this week","text":"Thank the messenger. When someone brings you bad news, your first words should be \"Thanks for telling me.\" Fix the problem after."}},
+{"bg":"light","kicker":"Step 2 · Watch your face","head":"They read your <em>face</em> too.","body":"Your words can be calm while your face says the opposite.","card":{"type":"note","label":"Think about it","text":"How do you usually react in the first ten seconds of hearing bad news? What does your team see on your face?"}},
+{"bg":"light","kicker":"Step 3 · Check","head":"When did they last tell you <em>early?</em>","body":"Write the answer down. No answer is an answer.","card":{"type":"note","label":"Think about it","text":"When was the last time someone on your team told you about their mistake early? If you can't remember, what does that tell you?"}},
+{"bg":"dark","kicker":"Recap · screenshot this","head":"Thank. Watch. <em>Fix.</em>","body":"Three small moves for the next bad news.","card":{"type":"note","label":"Next time","text":"1. Say \"Thanks for telling me.\"<br>2. Check your face.<br>3. Fix the problem after."}},
+{"bg":"dark","kicker":"More for new supervisors","head":"Get <em>Chapter 1</em> free.","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]
+}
