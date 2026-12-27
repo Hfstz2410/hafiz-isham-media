@@ -1,0 +1,13 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{"bg":"dark","kicker":"Tip · for busy weeks","head":"Cut training? <em>Count</em> the cost.","body":"Cancelling saves one hour this week. Here is what it costs later.","swipe":true,"bg_image":"../../assets/2026-W52/tip-02.jpg"},
+{"bg":"light","kicker":"Be honest","head":"We've all <em>cancelled</em> one.","body":"And next week is always busy too.","card":{"type":"bubble","who":"Vol. 2, Chapter 11","text":"Be honest, you've cancelled a training session because \"we're too busy this week\". Most of us have."}},
+{"bg":"light","kicker":"The real cost","head":"A shortcut is a <em>loan.</em>","body":"It never shows on this week's numbers. It shows later.","card":{"type":"bubble","who":"Vol. 2, Chapter 11","text":"Every shortcut you take with your people this month is a loan. Your team pays it back later, with interest."}},
+{"bg":"light","kicker":"Step 1 · Protect one slot","head":"Book training like a <em>delivery.</em>","body":"Same day, same time, every week.","card":{"type":"note","label":"Try this week","text":"Protect one training slot. Pick a weekly time for training and treat it like a supplier delivery. It doesn't get cancelled because you're busy."}},
+{"bg":"light","kicker":"Step 2 · Say it","head":"Busy week? Keep the <em>time.</em>","body":"Your words decide if training survives the rush.","card":{"type":"script","no":"No training this week. We're too busy.","yes":"Training is at 3 p.m. as usual. Busy weeks are exactly why we need it."}},
+{"bg":"light","kicker":"Idea · Simon Sinek","head":"Business has no <em>finish line.</em>","card":{"type":"note","label":"In our own words","text":"Business has no finish line. Leaders who treat every month as a match to win tend to burn out their people."},"src":"Idea from Simon Sinek, The Infinite Game (2019), building on James P. Carse. Paraphrased."},
+{"bg":"dark","kicker":"Recap · screenshot this","head":"Pick. Say. <em>Keep.</em>","body":"Three moves for the next busy week.","card":{"type":"note","label":"This week","text":"1. Pick one weekly training time.<br>2. Say \"Training is at 3 p.m. as usual.\"<br>3. Don't cancel it when it gets busy."}},
+{"bg":"dark","kicker":"More for new supervisors","head":"Get <em>Chapter 1</em> free.","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]
+}
