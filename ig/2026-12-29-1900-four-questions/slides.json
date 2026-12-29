@@ -1,0 +1,10 @@
+{"handle":"@hafiz.isham","slides":[
+{"bg":"dark","kicker":"Tip · Save this","head":"Same mistake <em>again</em>? Four questions first.","body":"Ask these before you blame anyone.","swipe":true},
+{"bg":"light","kicker":"Before you judge","head":"Check what you <em>gave</em> them.","card":{"type":"bubble","who":"From the chapter","text":"When someone keeps failing at the same thing, check what you gave them before you judge what they gave you."}},
+{"bg":"light","kicker":"Step 1 · Try this week","head":"Start with the <em>facts</em>.","body":"One thing someone keeps getting wrong. Facts only.","card":{"type":"note","label":"Write it down","text":"Write the facts only, not “careless” or “lazy”."}},
+{"bg":"light","kicker":"Questions 1 and 2","head":"Do they know <em>what</em>? Do they know <em>how</em>?","body":"Ask them privately, and listen.","card":{"type":"note","label":"Your side first","text":"Did you say it clearly? Did anyone train them?"},"src":"Idea: Andy Grove, High Output Management (1983), built on by Alex Hormozi (YouTube, 5 Jul 2022). Own words."},
+{"bg":"light","kicker":"Questions 3 and 4","head":"Do they know <em>by when</em>? What is <em>in the way</em>?","body":"Often it's a broken tool or a missing key.","card":{"type":"note","label":"Check both","text":"A deadline nobody said. A blocker nobody saw."}},
+{"bg":"light","kicker":"Motivation comes last","head":"Fix your <em>side</em> first.","body":"Clarify, re-train, or remove the blocker before you talk about attitude.","card":{"type":"note","label":"Only then ask","text":"“What would make this feel worth doing well?”"}},
+{"bg":"light","kicker":"Say this, not that","head":"Don't threaten. <em>Find</em> the reason.","card":{"type":"script","no":"\"If it happens again, we need to talk about your job.\"","yes":"\"Let's find what's making this hard. Then we'll fix it together, and check again next week.\""}},
+{"bg":"dark","kicker":"Free chapter","head":"Check your side <em>first</em>.","card":{"type":"cta","word":"SAFE","text":"and I'll send you the free Chapter 1 PDF."}}
+]}
