@@ -1,0 +1,90 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{
+"bg": "dark",
+"kicker": "Issue · hiring in a small team",
+"head": "One wrong <em>hire</em>. What's the cost?",
+"body": "Hiring for January? Read this before you pick.",
+"swipe": true,
+"bg_image": "../../assets/2026-W53/issue-03.jpg"
+},
+{
+"bg": "light",
+"kicker": "What we look at",
+"head": "We hire what we can <em>see</em>.",
+"body": "But the things that matter most in a small team are harder to see.",
+"card": {
+"type": "bubble",
+"who": "Vol. 1, Chapter 6",
+"text": "Most of us hire for what we can see: experience, certificates, confidence in the interview."
+}
+},
+{
+"bg": "light",
+"kicker": "The real cost",
+"head": "Bad work is the <em>small</em> part.",
+"body": "Your good people are watching what you allow.",
+"card": {
+"type": "bubble",
+"who": "The hard truth",
+"text": "One wrong hire doesn't just do bad work. It teaches your good people that bad behaviour is allowed."
+}
+},
+{
+"bg": "light",
+"kicker": "The maths in a small team",
+"head": "One person. <em>20%</em> of the culture.",
+"body": "That's a lot of weight for one hiring decision.",
+"card": {
+"type": "bubble",
+"who": "Vol. 1, Chapter 6",
+"text": "In a team of five, one person is 20% of the culture."
+},
+"src": "1 in 5 = 20%. From The Foundation to Be a Leader, Vol. 1 Ch 6."
+},
+{
+"bg": "light",
+"kicker": "What the experts teach",
+"head": "Stars show up in <em>week one</em>.",
+"body": "Good questions. Fast learning. Told once.",
+"card": {
+"type": "note",
+"label": "Idea · Alex Hormozi",
+"text": "Star employees usually show themselves within the first week. One bad hire can hold back a whole team."
+},
+"src": "Idea paraphrased from Alex Hormozi (YouTube and The Game podcast)."
+},
+{
+"bg": "dark",
+"kicker": "Try this week",
+"head": "Count the <em>repeats</em>.",
+"card": {
+"type": "bubble",
+"who": "Step 4",
+"text": "Watch the first week closely. Note how often a new hire needs to be told the same thing twice. Act early if you see a pattern."
+}
+},
+{
+"bg": "light",
+"kicker": "Your turn · ask yourself",
+"head": "Kept someone too <em>long</em>?",
+"card": {
+"type": "bubble",
+"who": "Be honest",
+"text": "Have you ever kept someone too long because letting them go felt uncomfortable? What did it cost the rest of the team?"
+}
+},
+{
+"bg": "dark",
+"kicker": "Recap · one wrong hire",
+"head": "See it early. <em>Act</em> early.",
+"body": "Look past the CV. Count the repeats in week one. Don't wait for month three.",
+"card": {
+"type": "cta",
+"word": "SAFE",
+"text": "and I'll send you the free Chapter 1 PDF."
+}
+}
+]
+}
