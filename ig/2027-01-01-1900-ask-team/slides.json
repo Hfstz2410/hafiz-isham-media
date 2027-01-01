@@ -1,0 +1,73 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{
+"bg": "dark",
+"kicker": "Issue · Save this",
+"head": "Can't hire more? <em>Ask</em> your team.",
+"body": "Hiring is slowing. Here is one small move.",
+"swipe": true,
+"bg_image": "../../assets/2026-W53/issue-05.jpg"
+},
+{
+"bg": "light",
+"kicker": "The news",
+"head": "Job growth <em>slowed</em> in 2026.",
+"body": "Harder to hire means the team you already have matters more.",
+"card": {
+"type": "note",
+"label": "Jan to Oct 2026",
+"text": "Employment growth: 1.1% year on year. In 2025 it was 1.6%."
+},
+"src": "Source: The Star, 30 Dec 2026, MBSB Research's chief economist"
+},
+{
+"bg": "light",
+"kicker": "Step 1",
+"head": "Add a <em>because</em>.",
+"body": "Give the reason with every instruction.",
+"card": {
+"type": "script",
+"no": "Restock the cups.",
+"yes": "Please restock the cups because the morning rush starts at 8 and we can't run out."
+}
+},
+{
+"bg": "light",
+"kicker": "Step 2",
+"head": "Then <em>ask</em> them.",
+"body": "Let the team set one standard. Explain the why, then ask:",
+"card": {
+"type": "bubble",
+"who": "You",
+"text": "So what do you think is a fair way to do this?"
+}
+},
+{
+"bg": "dark",
+"kicker": "What changes",
+"head": "Same rule. But now it's <em>their</em> rule."
+},
+{
+"bg": "light",
+"kicker": "The idea behind it",
+"head": "People follow the <em>why</em>.",
+"card": {
+"type": "note",
+"label": "Simon Sinek",
+"text": "The leaders people truly follow start with why. The what makes sense after that."
+},
+"src": "Idea: Simon Sinek, Start With Why (2009), in my words."
+},
+{
+"bg": "dark",
+"kicker": "Recap · Free chapter",
+"head": "Add a because. Ask. <em>Let them set it.</em>",
+"card": {
+"type": "cta",
+"word": "SAFE",
+"text": "and I'll send you the free Chapter 1 PDF."
+}
+}
+]
+}
