@@ -1,0 +1,12 @@
+{
+"handle": "@hafiz.isham",
+"slides": [
+{"bg":"dark","kicker":"Tip · Save this","head":"Side business? Don't say <em>this</em>.","body":"One sentence decides if they keep telling you.","swipe":true,"bg_image":"../../assets/2026-W53/tip-11.jpg"},
+{"bg":"light","kicker":"Why it matters","head":"They stop <em>telling</em> you things.","body":"Say the wrong thing once, and you hear less next time.","card":{"type":"note","label":"Remember","text":"Your first sentence decides whether they keep telling you things."}},
+{"bg":"light","kicker":"Step 1","head":"Ask <em>privately</em>.","body":"With time, not in a rush.","card":{"type":"bubble","who":"You","text":"What's something you want to do in the next few years, here or anywhere?"}},
+{"bg":"light","kicker":"Step 2","head":"Listen without <em>defending</em>.","body":"Don't say \"not easy\" or \"focus first\". Say this instead:","card":{"type":"bubble","who":"You","text":"Tell me more."}},
+{"bg":"light","kicker":"Step 3","head":"Find the <em>overlap</em>.","body":"Write down one skill from their dream they can practise in their current job.","card":{"type":"note","label":"Simon Squibb","text":"Ask people what they really want, listen, then help with the first step."},"src":"Idea: Simon Squibb, What's Your Dream? (Penguin, 2025), in my words."},
+{"bg":"light","kicker":"Step 4","head":"Give one real <em>chance</em>.","body":"This month. Pick one.","card":{"type":"note","label":"Try one","text":"A supplier meeting. A costing. Training a new person."}},
+{"bg":"light","kicker":"Say this, not that","head":"Help them <em>cost</em> it.","body":"When they share a plan, offer to check the numbers with them.","card":{"type":"script","no":"Don't waste your money.","yes":"Let's cost it together, so you know your numbers before you start."}},
+{"bg":"dark","kicker":"Recap","head":"Ask. Listen. <em>Overlap.</em> Chance.","body":"Four small steps. Try one with one person this week.","card":{"type":"cta","word":"SAFE","text":"Comment SAFE and I'll send you the free Chapter 1 PDF."}}
+]}
